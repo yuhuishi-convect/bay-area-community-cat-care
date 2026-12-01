@@ -26,6 +26,12 @@ In repository Settings → Pages → Build and deployment, select **GitHub Actio
 
 The production `baseURL` in `hugo.toml` includes the repository path. Internal navigation and static assets use Hugo-generated URLs so they work under that path as well as in the local preview. The workflow takes the deployment URL from GitHub Pages settings, so a future custom domain will also use the correct base URL.
 
+## tnr.yuhui.sh deployment
+
+The [OVH deployment workflow](.github/workflows/deploy-ovh.yml) builds the site on pushes to `master`. You can also run it manually from the Actions tab with `master` selected. It builds with `https://tnr.yuhui.sh/` as the base URL and uploads only the generated files. The GitHub Pages workflow runs independently.
+
+The `tnr-production` GitHub environment supplies a dedicated SSH key and the VPS's pinned SSH host key. On the VPS, `tnrdeploy` can only run the [deployment receiver](.github/ovh-deploy/main.go). The receiver publishes into `/var/www/tnr/releases/<commit>` on the host and atomically updates the `current` symlink. Bastille mounts that site directory read-only at `/usr/local/www/tnr` inside the Caddy jail. It retains five automated releases. Caddy serves that path without a reload, so publishing TNR requires no access to Caddy settings or other sites.
+
 ## Research and accuracy
 
 The directory-wide coverage-review date is recorded in `hugo.toml` (`params.last_resource_research`) and shown on the site footer; update it whenever the research pass is refreshed. The initial listings were reviewed September 25–26, 2026. An October 11, 2026 coverage pass added 23 listings and rechecked selected fees and availability. The directory now has 56 listings across nine counties. Each record retains its own source-check date. Each listing links to its primary source. Prices, capacity, eligibility, and booking windows can change; the source link is authoritative and visitors should confirm current details before trapping or traveling. `content/resources/` is the maintainable directory source. See [RESEARCH.md](RESEARCH.md) for the source ledger and coverage notes.

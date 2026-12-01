@@ -1,0 +1,61 @@
+name: Deploy TNR to OVH
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tnr-ovh-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: tnr-production
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
+        with:
+          hugo-version: '0.166.0'
+          extended: true
+
+      - name: Build static site
+        run: hugo --gc --minify --baseURL https://tnr.yuhui.sh/
+
+      - name: Publish to OVH
+        env:
+          DEPLOY_KEY: ${{ secrets.OVH_TNR_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ vars.OVH_TNR_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          latest=$(git ls-remote origin refs/heads/master | cut -f1)
+          test -n "$latest"
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on master. Skipping this deployment."
+            exit 0
+          fi
+
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/deploy_key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          unset DEPLOY_KEY KNOWN_HOSTS
+
+          tar -C public -cf - . |
+            ssh -T -i "$ssh_dir/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+              -o ConnectTimeout=15 -o ServerAliveInterval=15 \
+              tnrdeploy@148.113.245.132 "deploy $GITHUB_SHA"
