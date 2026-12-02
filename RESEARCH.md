@@ -86,3 +86,7 @@ Added 23 listings (56 total) across the existing nine-county directory. This was
 - Peninsula CatWorks’ older voucher guidance and Compassion Without Borders’ older clinic pages did not establish current public Bay Area TNR booking access, so no active clinic listing was inferred.
 
 The education page draws on [Alley Cat Allies’ TNR overview](https://www.alleycat.org/our-work/trap-neuter-return/), its [step-by-step guide](https://www.alleycat.org/resources/how-to-help-community-cats-a-step-by-step-guide-to-trap-neuter-return/), [Bay Area Cats’ trapping guide and workshops](https://bayareacats.org/trapping), and [sick/injured-cat guidance](https://www.alleycat.org/resources-page/how-to-help-sick-injured-cats/). Feeding, recovery, and release timing remain provider-specific.
+
+### December 1, 2026 — Sunnyvale HSSV listing
+
+- HSSV’s earlier TNR flyer lists Sunnyvale, Milpitas, and San Jose for outdoor community cats. HSSV currently reports a pause in community-cat appointments. Sunnyvale directs residents to Santa Clara County Animal Services for free community-cat spay/neuter. [HSSV flyer](https://www.hssv.org/wp-content/uploads/2024/04/HSSV-Flyer-TNR-Program-updated-copy-1.pdf) · [HSSV program status](https://www.hssv.org/services/community-cat-spay-neuter-program/) · [Sunnyvale Animal Services](https://www.sunnyvale.ca.gov/your-government/departments/public-safety/public-safety-services/animal-services)
