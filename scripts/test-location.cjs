@@ -72,7 +72,9 @@ check('Sunnyvale', ['santa-clara-county-tnr'], ['san-jose-tnr']);
 check('Santa Clara', ['bay-area-cats-surgery'], ['san-jose-tnr', 'santa-clara-county-tnr']);
 check('Santa Clara County', ['bay-area-cats-surgery', 'san-jose-tnr', 'santa-clara-county-tnr']);
 check('圣克拉拉县', ['bay-area-cats-surgery', 'san-jose-tnr', 'santa-clara-county-tnr']);
-check('Antioch', ['cat-support-network'], ['contra-costa-animal-services']);
+check('Antioch', ['cat-support-network', 'community-concern-for-cats', 'feral-cat-foundation'], ['contra-costa-animal-services'], {service: 'help'});
+check('Antioch', ['furry-friends-antioch-tnr', 'animal-fix-clinic', 'sf-spca'],
+  ['contra-costa-animal-services', 'community-concern-for-cats', 'east-bay-spca-tnr'], {service: 'clinic'});
 check('Clayton', ['contra-costa-animal-services']);
 check('Contra Costa County', ['contra-costa-animal-services']);
 check('Castro Valley', ['feral-cat-foundation'], ['hayward-animal-services']);
