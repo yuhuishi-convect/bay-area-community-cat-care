@@ -6,14 +6,14 @@ cities: [Pinole, Richmond, Berkeley, Oakland, Emeryville, Albany, Piedmont, Alam
 type: TNR
 services: ["surgery", "trap-loans"]
 cost: "$55 per cat"
-booking: "Use the clinic website to review the community-cat package and current appointment process; call (510) 215-9300 with questions."
+booking: "Check the clinic’s booking page for the next appointment release before trapping. For questions or to check trap availability, call (510) 215-9300."
 eligibility: "Community cats presented in a humane trap. Ear tipping is required for this package."
-details: "Package includes surgery, rabies and FVRCP vaccines, parasite treatment, ear tip, and microchip. Trap borrowing information is on the clinic site."
-booking_url: "https://animalfixclinic.org/rates"
+details: "Package includes surgery, rabies and FVRCP vaccines, parasite treatment, ear tip, and microchip. A confirmed surgery appointment is required to borrow a trap. Call ahead; traps are limited. The $75 deposit is refundable if the trap is returned in good condition within two weeks."
+booking_url: "https://animalfixclinic.org/clinic-info"
 website: "https://animalfixclinic.org/"
-source_url: "https://animalfixclinic.org/rates"
-verified: "Oct 11, 2026"
-location: "Pinole"
+source_url: "https://animalfixclinic.org/tnr-package"
+verified: "Dec 5, 2026"
+location: "910 San Pablo Avenue, Pinole"
 phone: "510-215-9300"
 featured: true
 ---
