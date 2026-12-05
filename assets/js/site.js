@@ -15,7 +15,7 @@
     'san francisco': ['san francisco', 'sf'],
     'contra costa': ['contra costa', 'richmond', 'san pablo', 'el cerrito', 'pinole', 'walnut creek', 'concord', 'pleasant hill', 'martinez', 'danville', 'san ramon', 'antioch', 'pittsburg', 'brentwood', 'oakley'],
     'san mateo': ['san mateo', 'peninsula', 'daly city', 'south san francisco', 'san bruno', 'burlingame', 'foster city', 'redwood city', 'east palo alto', 'half moon bay', 'coastside'],
-    'santa clara': ['santa clara', 'silicon valley', 'san jose', 'san josé', 'cupertino', 'milpitas', 'saratoga', 'campbell', 'los gatos', 'monte sereno', 'mountain view', 'sunnyvale', 'palo alto', 'los altos', 'los altos hills', 'morgan hill', 'gilroy', 'san martin', 'stanford'],
+    'santa clara': ['santa clara', 'silicon valley', 'san jose', 'san josé', 'cupertino', 'milpitas', 'saratoga', 'campbell', 'los gatos', 'monte sereno', 'mountain view', 'sunnyvale', 'palo alto', 'los altos', 'los altos hills', 'morgan hill', 'gilroy', 'san martin', 'stanford', 'unincorporated santa clara'],
     'alameda': ['alameda', 'oakland', 'berkeley', 'hayward', 'fremont', 'newark', 'union city', 'san leandro', 'livermore', 'dublin', 'pleasanton', 'tri-city', 'tri cities'],
     'marin': ['marin', 'san rafael', 'novato', 'mill valley', 'sausalito', 'san anselmo', 'larkspur', 'corte madera'],
     'napa': ['napa', 'american canyon', 'st helena', 'calistoga'],
@@ -81,6 +81,10 @@
   let mode = 'all';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  function isCountySearch(query) {
+    const q = normalizedLocation(query);
+    return Object.hasOwn(aliases, q) && (explicitCounty(query) || !cityCountyCollisions.has(q));
+  }
   function locationMatch(item, query, countyOnly = false) {
     if (!query) return true;
     const q = normalizedLocation(query);
@@ -92,7 +96,7 @@
       const zipCounties = zipCountyLookup[zip];
       return Boolean(zipCounties && zipCounties.some(county => countyValues.includes(clean(county))));
     }
-    if (countyOnly || (Object.hasOwn(aliases, q) && (explicitCounty(query) || !cityCountyCollisions.has(q)))) {
+    if (countyOnly || isCountySearch(query)) {
       return countyValues.includes(q);
     }
     if (cityValues.includes(q)) return true;
@@ -158,6 +162,7 @@
     const selected = countySelect.value || locationInput.value;
     if (zipCounties) note.textContent = t('zipShowing', {counties: zipCounties.map(county => `${county} ${t('county')}`).join(' / '), zip});
     else if (/^\d{5}$/.test(zip)) note.textContent = t('zipMissing', {zip});
+    else if (countySelect.value || isCountySearch(locationInput.value)) note.textContent = t('countyShowing', {area: selected});
     else note.textContent = selected ? t('showingFor', {area: selected}) : t('browseAll');
   }
   function hideSuggestions() {
