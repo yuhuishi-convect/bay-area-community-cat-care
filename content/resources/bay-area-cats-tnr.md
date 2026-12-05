@@ -14,4 +14,5 @@ website: "https://bayareacats.org/"
 source_url: "https://bayareacats.org/trapping"
 verified: "Oct 11, 2026"
 location: "Cupertino and Sunnyvale · broader help by request"
+related: ["bay-area-cats-surgery"]
 ---
