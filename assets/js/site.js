@@ -23,20 +23,54 @@
     'sonoma': ['sonoma', 'santa rosa', 'rohnert park', 'windsor', 'petaluma', 'healdsburg', 'sonoma valley']
   };
   const clean = value => (value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ county/g, '').replace(/[^a-z0-9 ]/g, ' ').trim();
+  const chinesePlaceNames = {
+    'San Jose': ['圣何塞', '圣荷西', '聖荷西', '聖何塞'],
+    'Cupertino': ['库比蒂诺', '库珀蒂诺', '庫比蒂諾'],
+    'Sunnyvale': ['桑尼维尔', '森尼韦尔', '桑尼維爾'],
+    'Milpitas': ['米尔皮塔斯', '米尔比达', '密尔必达', '密爾必達'],
+    'Santa Clara': ['圣克拉拉', '圣克拉拉县', '圣塔克拉拉', '聖克拉拉縣'],
+    'Mountain View': ['山景城', '芒廷维尤'],
+    'Fremont': ['弗里蒙特', '费利蒙', '菲利蒙', '佛利蒙', '費利蒙'],
+    'Newark': ['纽瓦克', '紐瓦克'],
+    'Union City': ['联合市', '联合城', '聯合市'],
+    'Oakland': ['奥克兰', '屋仑', '奧克蘭', '屋崙'],
+    'Berkeley': ['伯克利', '柏克莱', '柏克萊'],
+    'Hayward': ['海沃德', '海华', '海華'],
+    'San Leandro': ['圣利安卓', '圣莱安德罗', '聖利安德羅'],
+    'Dublin': ['都柏林'],
+    'Pleasanton': ['普莱森顿', '普萊森頓'],
+    'Livermore': ['利弗莫尔', '利佛摩'],
+    'Alameda': ['阿拉米达', '阿拉米达县', '阿拉米達縣'],
+    'Contra Costa': ['康特拉科斯塔', '康特拉科斯塔县', '康特拉科斯塔縣']
+  };
+  const searchText = value => String(value ?? '').trim().normalize('NFKC');
+  const chineseKey = value => searchText(value).replace(/\s+/g, '');
+  const chinesePlaces = new Map(Object.entries(chinesePlaceNames).flatMap(([english, names]) =>
+    names.map(name => [name, {english, label: name + ' (' + english + ')', value: name}])));
+  const normalizedLocation = value => clean(chinesePlaces.get(chineseKey(value))?.english ?? searchText(value));
   const areaNames = [...new Set(resources.flatMap(item => item.counties || (item.county ? [item.county] : [])))].sort((a,b) => a.localeCompare(b));
-  const places = new Map();
-  areaNames.forEach(county => places.set(clean(county), {label: `${county} ${t('county')}`, value: county, kind: t('county')}));
-  resources.flatMap(item => item.cities || []).forEach(city => {
-    if (!places.has(clean(city))) places.set(clean(city), {label: city, value: city, kind: t('city')});
-  });
-  Object.entries(aliases).forEach(([county, names]) => names.forEach(name => {
-    const display = name.replace(/\b\w/g, letter => letter.toUpperCase());
-    if (!places.has(clean(name))) places.set(clean(name), {label: display, value: name, kind: name === county ? t('county') : t('city')});
-  }));
-  Object.keys(zipCountyLookup).forEach(zip => places.set(zip, {
-    label: `${zip} · ${zipCountyLookup[zip].join(' / ')} ${t('county')} area`, value: zip, kind: t('zipCode')
-  }));
-  const placeOptions = [...places.values()];
+  const cityCountyCollisions = new Set(['alameda', 'napa', 'san mateo', 'santa clara', 'sonoma']);
+  const explicitCounty = value => /\bcounty$/i.test(searchText(value)) || /[县縣]$/.test(chineseKey(value));
+  function buildPlaceOptions() {
+    const places = new Map();
+    areaNames.forEach(county => places.set('county:' + clean(county), {
+      label: county + ' ' + t('county'), value: county + ' County', kind: t('county')
+    }));
+    resources.flatMap(item => item.cities || []).forEach(city => {
+      if (!places.has('city:' + clean(city))) places.set('city:' + clean(city), {label: city, value: city, kind: t('city')});
+    });
+    Object.entries(aliases).forEach(([county, names]) => names.forEach(name => {
+      const key = 'city:' + clean(name);
+      if (name === county || places.has(key)) return;
+      const display = name.replace(/\b\w/g, letter => letter.toUpperCase());
+      places.set(key, {label: display, value: name, kind: t('city')});
+    }));
+    Object.keys(zipCountyLookup).forEach(zip => places.set(zip, {
+      label: zip + ' · ' + zipCountyLookup[zip].join(' / ') + ' ' + t('county'), value: zip, kind: t('zipCode')
+    }));
+    return [...places.values()];
+  }
+  let placeOptions = buildPlaceOptions();
   let activeSuggestion = -1;
   areaNames.forEach(area => {
     const option = document.createElement('option');
@@ -47,20 +81,24 @@
   let mode = 'all';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function locationMatch(item, query) {
+  function locationMatch(item, query, countyOnly = false) {
     if (!query) return true;
-    const q = clean(query);
+    const q = normalizedLocation(query);
+    if (!q) return false;
     const countyValues = [item.county, ...(item.counties || [])].filter(Boolean).map(clean);
     const cityValues = (item.cities || []).map(clean);
-    const zip = String(query).trim();
+    const zip = searchText(query);
     if (/^\d{5}$/.test(zip)) {
       const zipCounties = zipCountyLookup[zip];
       return Boolean(zipCounties && zipCounties.some(county => countyValues.includes(clean(county))));
     }
-    if (countyValues.includes(q) || cityValues.includes(q)) return true;
+    if (countyOnly || (Object.hasOwn(aliases, q) && (explicitCounty(query) || !cityCountyCollisions.has(q)))) {
+      return countyValues.includes(q);
+    }
+    if (cityValues.includes(q)) return true;
+    if (cityCountyCollisions.has(q)) return Boolean(item.countywide && countyValues.includes(q));
     for (const [county, words] of Object.entries(aliases)) {
       if (q === county || words.includes(q)) {
-        if (q === county) return countyValues.includes(county) || countyValues.some(v => v.includes(county));
         return cityValues.includes(q) || (item.countywide && (countyValues.includes(county) || countyValues.some(v => v.includes(county))));
       }
     }
@@ -69,7 +107,7 @@
   function matches(item) {
     const query = locationInput.value;
     const selected = countySelect.value;
-    if (selected && !locationMatch(item, selected)) return false;
+    if (selected && !locationMatch(item, selected, true)) return false;
     if (!locationMatch(item, query)) return false;
     if (!includeOwned.checked && item.type.startsWith('Owned-cat')) return false;
     if (mode === 'help' && !(item.services || []).some(service => ['tnr-help','trap-loans','vouchers'].includes(service))) return false;
@@ -100,11 +138,11 @@
   }
   function render() {
     const localScore = item => {
-      const q = clean(locationInput.value);
+      const q = normalizedLocation(locationInput.value);
       const selected = clean(countySelect.value);
       const cities = (item.cities || []).map(clean);
       const counties = (item.counties || []).map(clean);
-      const zip = String(locationInput.value).trim();
+      const zip = searchText(locationInput.value);
       if (/^\d{5}$/.test(zip) && (zipCountyLookup[zip] || []).some(county => counties.includes(clean(county)))) return 2;
       if (q && cities.includes(q)) return 2;
       if (selected && counties.includes(selected)) return 1;
@@ -115,7 +153,7 @@
     count.textContent = t(results.length === 1 ? 'programOne' : 'programMany', {count: results.length});
     empty.hidden = results.length > 0;
     grid.hidden = results.length === 0;
-    const zip = String(locationInput.value).trim();
+    const zip = searchText(locationInput.value);
     const zipCounties = /^\d{5}$/.test(zip) ? zipCountyLookup[zip] : null;
     const selected = countySelect.value || locationInput.value;
     if (zipCounties) note.textContent = t('zipShowing', {counties: zipCounties.map(county => `${county} ${t('county')}`).join(' / '), zip});
@@ -130,12 +168,21 @@
     activeSuggestion = -1;
   }
   function showSuggestions() {
-    const query = clean(locationInput.value);
-    if (query.length < 1) return hideSuggestions();
-    const found = placeOptions.filter(place => clean(place.value).includes(query) || clean(place.label).includes(query))
-      .sort((a, b) => Number(clean(a.value).startsWith(query)) * -1 - Number(clean(b.value).startsWith(query)) * -1 || a.label.localeCompare(b.label))
+    const raw = chineseKey(locationInput.value);
+    const hasHan = /[\p{Script=Han}]/u.test(raw);
+    const query = hasHan ? raw : clean(searchText(locationInput.value));
+    if (!query) return hideSuggestions();
+    const candidates = hasHan ? [...chinesePlaces.values()].map(place => ({
+      ...place, kind: explicitCounty(place.value) || (Object.hasOwn(aliases, clean(place.english)) && !cityCountyCollisions.has(clean(place.english))) ? t('county') : t('city')
+    })) : placeOptions;
+    const key = hasHan ? chineseKey : value => searchText(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const found = candidates.filter(place => key(place.value).includes(query) || key(place.label).includes(query))
+      .sort((a, b) => Number(key(b.value).startsWith(query)) - Number(key(a.value).startsWith(query)) ||
+        (hasHan ? Number(b.value === query) - Number(a.value === query) : 0) || a.label.localeCompare(b.label))
       .slice(0, 7);
     if (!found.length) return hideSuggestions();
+    activeSuggestion = -1;
+    locationInput.removeAttribute('aria-activedescendant');
     suggestions.innerHTML = found.map((place, index) => `<li id="location-option-${index}" role="option" aria-selected="false" data-value="${esc(place.value)}"><span>${esc(place.label)}</span><small>${esc(place.kind)}</small></li>`).join('');
     suggestions.hidden = false;
     locationInput.setAttribute('aria-expanded', 'true');
@@ -166,12 +213,8 @@
   countySelect.addEventListener('change', () => { locationInput.value = ''; hideSuggestions(); render(); });
   includeOwned.addEventListener('change', render);
   document.addEventListener('site-language-change', () => {
-    places.clear();
-    areaNames.forEach(county => places.set(clean(county), {label: `${county} ${t('county')}`, value: county, kind: t('county')}));
-    resources.flatMap(item => item.cities || []).forEach(city => { if (!places.has(clean(city))) places.set(clean(city), {label: city, value: city, kind: t('city')}); });
-    Object.entries(aliases).forEach(([county, names]) => names.forEach(name => { const display = name.replace(/\b\w/g, letter => letter.toUpperCase()); if (!places.has(clean(name))) places.set(clean(name), {label: display, value: name, kind: name === county ? t('county') : t('city')}); }));
-    Object.keys(zipCountyLookup).forEach(zip => places.set(zip, {label: `${zip} · ${zipCountyLookup[zip].join(' / ')} ${t('county')} area`, value: zip, kind: t('zipCode')}));
-    placeOptions.splice(0, placeOptions.length, ...places.values());
+    placeOptions = buildPlaceOptions();
+    hideSuggestions();
     if (countySelect.options.length > 1) [...countySelect.options].slice(1).forEach(option => { option.textContent = `${option.value} ${t('county')}`; });
     render();
   });
