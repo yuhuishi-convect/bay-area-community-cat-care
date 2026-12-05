@@ -7,6 +7,8 @@
   const suggestions = document.querySelector('#location-suggestions');
   const countySelect = document.querySelector('#county-select');
   const grid = document.querySelector('#resource-grid');
+  const crossAreaSection = document.querySelector('#cross-area-results');
+  const crossAreaGrid = document.querySelector('#cross-area-grid');
   const count = document.querySelector('#result-count');
   const note = document.querySelector('#results-note');
   const empty = document.querySelector('#empty-state');
@@ -96,7 +98,7 @@
     localities.forEach(locality => places.set('locality:' + localityKey(locality.name), {
       label: locality.name, value: locality.name, kind: t(locality.unincorporated ? 'community' : 'city')
     }));
-    resources.flatMap(item => item.cities || []).forEach(city => {
+    resources.flatMap(item => item.coverage.localities).forEach(city => {
       const query = resolveLocation(city);
       const key = 'locality:' + query.key;
       if (query.kind === 'locality' && !places.has(key)) places.set(key, {label: city, value: city, kind: t('city')});
@@ -118,23 +120,35 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   const serviceAreas = new Map(resources.map(item => [item, {
-    counties: new Set([item.county, ...(item.counties || [])].filter(Boolean).map(countyKey)),
-    localities: new Set((item.cities || []).map(localityKey)),
-    excluded: new Set((item.excludedCities || []).map(localityKey))
+    counties: new Set(item.coverage.counties.map(countyKey)),
+    localities: new Set(item.coverage.localities.map(localityKey)),
+    excluded: new Set(item.coverage.excluded_localities.map(localityKey)),
+    countywide: item.coverage.countywide === true,
+    crossArea: item.coverage.cross_area
   }]));
-  function locationMatch(item, query) {
-    const {counties, localities, excluded} = serviceAreas.get(item);
+  function locationMatch(area, query) {
     if (query.kind === 'all') return true;
-    if (query.kind === 'zip') return query.counties.some(county => counties.has(county));
-    if (query.kind === 'county') return counties.has(query.county);
-    if (query.kind !== 'locality' || excluded.has(query.key)) return false;
-    if (localities.has(query.key)) return true;
-    if (query.unincorporated && localities.has(unincorporatedKey(query.county))) return true;
-    return Boolean(item.countywide === true && counties.has(query.county));
+    if (query.kind === 'zip') return query.counties.some(county => area.counties.has(county));
+    if (query.kind === 'county') return area.counties.has(query.county);
+    if (query.kind !== 'locality' || area.excluded.has(query.key)) return false;
+    const unincorporated = query.unincorporated && unincorporatedKey(query.county);
+    if (unincorporated && area.excluded.has(unincorporated)) return false;
+    if (area.localities.has(query.key) || (unincorporated && area.localities.has(unincorporated))) return true;
+    return area.countywide && area.counties.has(query.county);
   }
-  function matches(item, query, selected) {
-    if (selected && !serviceAreas.get(item).counties.has(selected)) return false;
-    if (!locationMatch(item, query)) return false;
+  function resultGroup(item, query, selected) {
+    const area = serviceAreas.get(item);
+    const local = (!selected || area.counties.has(selected)) && locationMatch(area, query);
+    const known = query.kind === 'county' || (query.kind === 'locality' && query.county) ||
+      (query.kind === 'zip' && query.counties.length > 0) || (query.kind === 'all' && selected);
+    const fallback = mode !== 'help' && known && item.type === 'TNR' &&
+      (item.services || []).includes('surgery') && !item.services.includes('vouchers');
+    const excluded = query.kind === 'locality' && (area.excluded.has(query.key) ||
+      (query.unincorporated && area.excluded.has(unincorporatedKey(query.county))));
+    if (fallback && !excluded && (area.crossArea === 'confirm' || (!local && area.crossArea === 'confirmed'))) return 'crossArea';
+    return local ? 'local' : null;
+  }
+  function matchesService(item) {
     if (!includeOwned.checked && item.type.startsWith('Owned-cat')) return false;
     if (mode === 'help' && !(item.services || []).some(service => ['tnr-help','trap-loans','vouchers'].includes(service))) return false;
     if (mode === 'clinic' && !(item.services || []).includes('surgery')) return false;
@@ -149,12 +163,16 @@
     const bookUrl = item.bookingUrl || item.website || item.sourceUrl;
     const isClinic = (item.services || []).includes('surgery');
     const buttonText = item.status === 'paused' ? t('checkStatus') : isClinic ? t('bookingDetails') : t('requestHelp');
+    const crossArea = serviceAreas.get(item).crossArea;
+    const coverageNote = crossArea === 'confirmed' ? t('crossAreaConfirmed') :
+      crossArea === 'confirm' ? t('crossAreaCheck') : '';
     const serviceTags = (item.services || []).map(service => `<span>${esc(t({'surgery':'surgeryClinics','tnr-help':'localSupport','trap-loans':'trapLoans','vouchers':'funding'}[service]))}</span>`).join('');
     return `<article class="resource-card ${item.featured ? 'featured-card' : ''}">
       <div class="card-top"><span class="kind-pill ${isTnr ? 'kind-tnr' : 'kind-owned'}"><i></i>${badge}</span>${status}</div>
       <h3><a class="card-title-link" href="${esc(item.permalink)}">${esc(item.name)}</a></h3><p class="card-location">${esc(item.location || [...(item.cities || []), ...(item.counties || []).map(x => x + ' County')].join(' · '))}</p>
       <div class="card-cost"><span class="cost-label">${esc(t('costLabel'))}</span><strong>${esc(item.cost)}</strong></div>
       <p class="card-detail">${esc(item.details)}</p>
+      ${coverageNote ? `<p class="coverage-note ${crossArea === 'confirm' ? 'coverage-check' : ''}">${esc(coverageNote)}</p>` : ''}
       <div class="service-tags">${serviceTags}</div>
       <details class="card-more"><summary>${esc(t(isClinic ? 'bookingEligibility' : 'helpEligibility'))}</summary><div class="card-info"><div><span class="info-icon">↗</span><p><b>${esc(t(isClinic ? 'howToBook' : 'requestHelp'))}</b>${esc(item.booking)}</p></div><div><span class="info-icon">◎</span><p><b>${esc(t('whoCanUse'))}</b>${esc(item.eligibility)}</p></div></div>
       </details><div class="card-tags">${countyTags}${cityTags}</div>
@@ -171,11 +189,25 @@
       if (query.kind === 'locality' && localities.has(query.key)) return 2;
       return selected && counties.has(selected) ? 1 : 0;
     };
-    const results = resources.filter(item => matches(item, query, selected)).sort((a,b) => Number(a.status === 'paused') - Number(b.status === 'paused') || localScore(b) - localScore(a) || Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.name.localeCompare(b.name));
-    grid.innerHTML = results.map(card).join('');
-    count.textContent = t(results.length === 1 ? 'programOne' : 'programMany', {count: results.length});
-    empty.hidden = results.length > 0;
-    grid.hidden = results.length === 0;
+    const local = [];
+    const additional = [];
+    for (const item of resources.filter(matchesService)) {
+      const group = resultGroup(item, query, selected);
+      if (group === 'local') local.push(item);
+      if (group === 'crossArea') additional.push(item);
+    }
+    const order = (a,b) => Number(a.status === 'paused') - Number(b.status === 'paused') ||
+      localScore(b) - localScore(a) || Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.name.localeCompare(b.name);
+    local.sort(order);
+    additional.sort((a,b) => Number(serviceAreas.get(a).crossArea === 'confirm') -
+      Number(serviceAreas.get(b).crossArea === 'confirm') || order(a,b));
+    grid.innerHTML = local.map(card).join('');
+    crossAreaGrid.innerHTML = additional.map(card).join('');
+    const total = local.length + additional.length;
+    count.textContent = t(total === 1 ? 'programOne' : 'programMany', {count: total});
+    empty.hidden = total > 0;
+    grid.hidden = local.length === 0;
+    crossAreaSection.hidden = additional.length === 0;
     const area = countySelect.value || locationInput.value;
     if (query.kind === 'zip' && query.counties.length) note.textContent = t('zipShowing', {
       counties: zipCountyLookup[query.zip].map(county => `${county} ${t('county')}`).join(' / '), zip: query.zip

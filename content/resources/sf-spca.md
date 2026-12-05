@@ -3,6 +3,8 @@ title: "SF SPCA Community Cats"
 county: San Francisco
 counties: [Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, Sonoma]
 cities: [San Francisco, Bay Area]
+coverage:
+  cross_area: confirmed
 type: TNR
 services: ["surgery", "trap-loans"]
 countywide: true

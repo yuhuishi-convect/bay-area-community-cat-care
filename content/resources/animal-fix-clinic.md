@@ -4,6 +4,8 @@ county: Contra Costa
 counties: [Contra Costa, Alameda]
 cities: [Pinole, Richmond, Berkeley, Oakland, Emeryville, Albany, Piedmont, Alameda, San Leandro, Hayward, Fremont, Union City, Livermore, Pleasanton]
 countywide: true
+coverage:
+  cross_area: confirmed
 type: TNR
 services: ["surgery", "trap-loans"]
 cost: "$55 per cat"

@@ -5,8 +5,9 @@ counties: [Contra Costa]
 cities: [Martinez, Concord, Walnut Creek, Richmond]
 type: TNR
 services: ["surgery"]
-countywide: true
-excluded_cities: [Antioch]
+coverage:
+  countywide: true
+  excluded_localities: [Antioch]
 cost: "Free TNR surgery and listed basic treatments for eligible county residents"
 booking: "Email spay@asd.cccounty.us or call (925) 608-8400 to request an appointment or waitlist."
 eligibility: "Unowned, feral, or community cats; proof of Contra Costa County residency required. Cats must be found in the county service area, which excludes Antioch. Kittens must be at least two months old and weigh at least two pounds. One appointment per trapper each week."
