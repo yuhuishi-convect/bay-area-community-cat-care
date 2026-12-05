@@ -1,19 +1,20 @@
 ---
-title: "Nine Lives Foundation TNR + county voucher"
-county: San Mateo
-counties: [San Mateo, Santa Clara]
-cities: [Redwood City, San Mateo, Palo Alto, San Jose]
-type: TNR
-services: ["surgery"]
-cost: "With San Mateo voucher: $45 male / $15 female"
-booking: "Book a spay/neuter appointment online and bring your San Mateo County voucher to drop-off. Call (650) 368-1365 with questions."
-eligibility: "Community cats in TNR traps; voucher amount applies to eligible San Mateo County residents. Confirm current appointment availability and uncovered fees."
-details: "Published TNR voucher copays are $45 for males and $15 for females. FVRCP and rabies vaccines are included in the TNR package. Bring the approved county voucher and confirm any additional services or fees with the clinic."
-booking_url: "https://www.ninelives.org/voucher-program/"
+title: "Nine Lives Foundation San Mateo County voucher"
+county: "San Mateo"
+counties: ["San Mateo"]
+cities: ["Redwood City", "San Mateo"]
+countywide: true
+type: "Voucher"
+services: ["vouchers"]
+cost: "With approved voucher: $45 male / $15 female at the standard TNR rate"
+booking: "Apply for the San Mateo County voucher and bring it to drop-off. For a community-cat appointment, call Nine Lives at (650) 368-1365 or use its TNR request form. The clinic’s instant online scheduler is for privately owned cats."
+eligibility: "The county voucher requires proof of San Mateo County residency. If you do not qualify, see the separate standard-price Nine Lives TNR listing."
+details: "The county voucher covers $80 for males or $110 for females. Confirm current copays and any uncovered charges when booking."
+booking_url: "https://www.smchealth.org/spayneuter-voucher-program"
 website: "https://www.ninelives.org/"
 source_url: "https://www.ninelives.org/voucher-program/"
-verified: "Oct 11, 2026"
-location: "Redwood City"
+verified: "Dec 5, 2026"
+location: "749 Brewster Avenue, Redwood City"
 phone: "650-368-1365"
-related: [san-mateo-vouchers, ohlone-humane]
+related: ["nine-lives-tnr", "san-mateo-vouchers"]
 ---

@@ -14,5 +14,5 @@ website: "https://ohlonehumanesociety.org/tnr/"
 source_url: "https://ohlonehumanesociety.org/spay-neuter-assistance/"
 verified: "Sep 25, 2026"
 location: "Tri-City area"
-related: [valley-humane-tnr, for-paws-spay-neuter, nine-lives-voucher]
+related: [valley-humane-tnr, for-paws-spay-neuter, nine-lives-tnr]
 ---
