@@ -1,6 +1,7 @@
 {
   "scripts": {
     "dev": "hugo server",
-    "build": "hugo"
+    "build": "hugo",
+    "test:location": "node scripts/test-location.cjs"
   }
 }

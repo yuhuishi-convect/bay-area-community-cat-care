@@ -4,7 +4,7 @@ A Hugo static site that helps people find TNR (trap-neuter-return) and low-cost 
 
 ## Add or update a resource
 
-Each listing is a Markdown file under `content/resources/`. Copy an existing file and edit its YAML front matter. The visitor-facing [guide at `/about/`](content/about.md) explains every field, adding a clinic, adding a city or county, and linking a voucher with its clinic. In short: `counties` and `cities` power search, `services` powers help/clinic filters and `type` identifies community- versus owned-cat options, and `booking_url` / `source_url` provide the booking and verification links. The county menu is generated from the content. For a new county, also add its city aliases in `assets/js/site.js`; set `countywide: true` only for providers that accept cats across the whole county. Optional `related: [resource-slug]` links connected records, such as a voucher and participating clinic.
+Each listing is a Markdown file under `content/resources/`. Copy an existing file and edit its YAML front matter. The visitor-facing [guide at `/about/`](content/about.md) explains every field, adding a clinic, adding a city or county, and linking a voucher with its clinic. In short: `counties` and `cities` power search, `services` powers help/clinic filters and `type` identifies community- versus owned-cat options, and `booking_url` / `source_url` provide the booking and verification links. The county menu is generated from the content. City-to-county lookup comes from `data/bay-area-places.json`, not from provider records. Set `countywide: true` only for programs serving the listed counties broadly; list verified geographic exceptions in `excluded_cities`. Otherwise list only the localities served in `cities`. Optional `related: [resource-slug]` links connected records, such as a voucher and participating clinic.
 
 The site is static: content changes are reviewed as ordinary source changes and published with the next GitHub Pages build. No visitor submissions or server database are involved.
 
@@ -14,11 +14,13 @@ The interface supports English, Spanish, and Simplified Chinese with a browser-p
 
 Search accepts Chinese names for selected South Bay and East Bay locations; see `chinesePlaceNames` in `assets/js/site.js`. Use the county selector or an explicit name such as “Alameda County” when you want county-wide results rather than the city.
 
+The city list covers all 101 incorporated municipalities in the nine Bay Area counties ([MTC/ABAG Bay Area Census](https://census.bayareametro.gov/cities-counties)). The same data file includes selected verified unincorporated communities ([Alameda County](https://acgov.org/uninc/), [Contra Costa County](https://www.contracosta.ca.gov/1243/View-Cities-Communities-of-Contra-Costa), [San Mateo County](https://www.smcgov.org/ceo/writers-style-guide), [Santa Clara County](https://animals.santaclaracounty.gov/services-and-resources/free-roaming-cats), and [MTC](https://511.org/sites/default/files/pdfs/CBP%20Jurisdiction%20List_01.26.2026.pdf) for the selected Sonoma communities). Always verify **jurisdiction**, not just the mailing city. For an unlisted community, use “Unincorporated [name] County” if applicable, or browse its county. Partial terms suggest complete names but never infer eligibility by substring.
+
 The search also accepts five-digit ZIP codes. Its bundled `data/zip-counties.json` is generated from the U.S. Census Bureau's ZCTA-to-county relationship data with `python3 scripts/build_zip_counties.py`. ZIP/ZCTA geography is approximate; confirm a provider's service area directly. See `/about/` for adding a county to the ZIP lookup.
 
 ## Local preview
 
-Install Hugo, then run `hugo server`. Production output is generated with `hugo` into `public/`.
+Install Hugo, then run `hugo server`. Production output is generated with `hugo` into `public/`. Run `npm run test:location` after a build to check the finder’s geographic rules.
 
 ## GitHub Pages
 
