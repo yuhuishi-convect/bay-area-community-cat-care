@@ -2,7 +2,7 @@
 title: "Mini Cat Town Spay Shuttle feral-cat surgery"
 county: Santa Clara
 counties: [Santa Clara]
-cities: [San Jose]
+cities: [San Jose, Cupertino]
 type: TNR
 services: ["surgery"]
 cost: "$125 per feral cat"
@@ -12,7 +12,7 @@ details: "Current booking page lists $125, including FVRCP and rabies vaccinatio
 booking_url: "https://square.site/book/L6J120ZXRY7VE/mct-spay-shuttle-san-jose-ca"
 website: "https://minicattown.org/mini-cat-town-spay-shuttle/"
 source_url: "https://square.site/book/L6J120ZXRY7VE/mct-spay-shuttle-san-jose-ca"
-verified: "Oct 11, 2026"
+verified: "Dec 5, 2026"
 location: "Mobile · San Jose area"
 phone: "408-915-8425"
 ---
