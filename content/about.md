@@ -15,7 +15,8 @@ Copy a similar file from `content/resources/`, use a short unique filename such 
 - `county`: primary county, for display and fallback.
 - `counties`: every county where cats can qualify. These values automatically populate the county selector.
 - `cities`: cities or named areas served. Exact city searches match these names.
-- `countywide`: set to `true` only when the program serves all cities in one of its listed counties. This lets nearby-city searches include it even when that city is not named in `cities`.
+- `countywide`: set to `true` only when the program serves the listed counties broadly. This makes it show up even when an eligible city isn’t named in `cities`.
+- `excluded_cities`: optionally list any documented exceptions to a program’s coverage. These locations are omitted from city searches even if they appear in `cities`.
 - `type`: `TNR`, `Voucher`, `Owned-cat clinic`, or `Owned-cat assistance`. Owned-cat records are hidden in the interactive finder until “Also show owned-cat options” is selected.
 - `services`: one or more of `surgery`, `tnr-help`, `trap-loans`, and `vouchers`. “Surgery clinics” requires `surgery`; “Get local help” shows the other three services. Only use `surgery` for a provider operating a surgery service, not an organization that merely arranges a referral. A clinic may also offer trap loans or local help.
 - `cost`, `booking`, `eligibility`, `details`: concise, verified visitor-facing facts. Use “Contact to confirm” when the provider does not publish a fee or current availability.
@@ -31,7 +32,7 @@ For example, a voucher that can be used at a clinic should have its own resource
 
 For an existing region, add the city to `cities` on each resource that serves it. Search ignores capitalization and accents, so `San José` and `San Jose` are equivalent. Include common short forms or alternate names if people may type them differently.
 
-For a new county, add a resource record with the county name in both `county` and `counties`; the county selector will include it automatically. Add its major cities to `cities` on the relevant records. Then add the new county key and city-name aliases to the `aliases` object near the top of `assets/js/site.js`. This helps searches for cities that are not yet named by a provider match the countywide programs without showing city-restricted clinics in the wrong place. Leave out `countywide: true` for clinics that only accept cats from certain cities.
+The finder uses `data/bay-area-places.json` for city-to-county geography. Put only verified participating cities or communities in a provider’s `cities` field. Use “Unincorporated [name] County” there only if the provider serves the county’s unincorporated area as a whole. Do not use `countywide: true` for programs that serve only a short list of cities. Searching a whole county or ZIP returns a broader directory, not an eligibility determination.
 
 ZIP-code search uses the generated `data/zip-counties.json` lookup. To include another county in ZIP searches, add its five-digit Census county FIPS code and display name to `COUNTIES` in `scripts/build_zip_counties.py`, then run `python3 scripts/build_zip_counties.py`. The lookup is based on Census ZIP Code Tabulation Areas (ZCTAs), which approximate USPS ZIP-code geography and can overlap or differ from ZIP delivery areas; providers' stated service boundaries always take precedence.
 
