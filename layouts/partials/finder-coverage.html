@@ -1,0 +1,12 @@
+{{- /* Convert legacy directory fields into a single search contract.
+       Explicit coverage values override defaults, including false and empty lists. */ -}}
+{{- $counties := .Params.counties | default (slice) -}}
+{{- with .Params.county -}}{{- $counties = $counties | append . | uniq -}}{{- end -}}
+{{- $legacy := dict
+  "counties" $counties
+  "localities" (.Params.cities | default (slice))
+  "countywide" (.Params.countywide | default false)
+  "excluded_localities" (.Params.excluded_cities | default (slice))
+  "cross_area" "none"
+-}}
+{{- return (merge $legacy (.Params.coverage | default dict)) -}}

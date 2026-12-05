@@ -24,10 +24,24 @@ const document = { querySelector: element, querySelectorAll: () => [], createEle
 const window = { siteI18n: { t: key => key } };
 vm.runInNewContext(inline, { window });
 
-function search(query, extra = {}) {
+for (const item of window.directoryResources) {
+  const coverage = item.coverage;
+  for (const key of ['counties', 'localities', 'excluded_localities']) {
+    assert(Array.isArray(coverage[key]), `${item.name}: coverage.${key} must be a list`);
+    assert(coverage[key].every(value => typeof value === 'string'), `${item.name}: coverage.${key} requires names`);
+  }
+  assert.equal(typeof coverage.countywide, 'boolean', item.name);
+  assert(['none', 'confirmed', 'confirm'].includes(coverage.cross_area), item.name);
+  if (coverage.cross_area !== 'none') {
+    assert(item.type === 'TNR' && item.services.includes('surgery') && !item.services.includes('vouchers'), item.name);
+  }
+}
+
+function search(query, extra = {}, group = "local") {
   dom.clear();
   vm.runInNewContext(site, { document, window, URLSearchParams, location: { search: new URLSearchParams({q: query, ...extra}).toString() } });
-  const links = [...element('#resource-grid').innerHTML.matchAll(/class="card-title-link" href="([^"]+)"/g)];
+  const target = group === 'cross' ? '#cross-area-grid' : '#resource-grid';
+  const links = [...element(target).innerHTML.matchAll(/class="card-title-link" href="([^"]+)"/g)];
   return new Set(links.map(([, href]) => href.split('/').filter(Boolean).at(-1)));
 }
 
@@ -63,7 +77,7 @@ for (const [county, cities] of Object.entries(groups)) {
   assert.equal(element('#results-note').textContent, 'countyShowing');
 }
 
-check('Cupertino', ['bay-area-cats-surgery', 'san-jose-tnr', 'nine-lives-tnr'], ['santa-clara-county-tnr', 'nine-lives-voucher'], {service: 'clinic'});
+check('Cupertino', ['bay-area-cats-surgery', 'san-jose-tnr'], ['santa-clara-county-tnr', 'nine-lives-voucher', 'nine-lives-tnr'], {service: 'clinic'});
 check('库比蒂诺', ['bay-area-cats-surgery', 'san-jose-tnr'], ['santa-clara-county-tnr'], {service: 'clinic'});
 check('Cupertino, CA', ['bay-area-cats-surgery']);
 check('Unincorporated Santa Clara County', ['santa-clara-county-tnr'], ['san-jose-tnr']);
@@ -87,4 +101,32 @@ assert.equal(element('#results-note').textContent, 'zipShowing');
 for (const query of ['San', 'Santa', 'Somewhere San Jose', 'Berkeley County', '未知城市']) {
   assert.equal(search(query).size, 0, query);
 }
+const localAntioch = search('Antioch', {service: 'clinic'});
+const travelAntioch = search('Antioch', {service: 'clinic'}, 'cross');
+assert(localAntioch.has('furry-friends-antioch-tnr'));
+assert(localAntioch.has('animal-fix-clinic'));
+assert(!localAntioch.has('nine-lives-tnr'));
+assert(travelAntioch.has('nine-lives-tnr'));
+assert(!travelAntioch.has('contra-costa-animal-services'));
+assert(!travelAntioch.has('nine-lives-voucher'));
+assert.match(element('#cross-area-grid').innerHTML, /coverage-check[^>]*>crossAreaCheck</);
+assert.equal(element('#cross-area-results').hidden, false);
+assert.equal(search('Antioch', {service: 'help'}, 'cross').size, 0);
+assert.equal(element('#cross-area-results').hidden, true);
+assert.equal(search('Not Antioch', {service: 'clinic'}, 'cross').size, 0);
+assert.equal(search('99999', {service: 'clinic'}, 'cross').size, 0);
+assert.equal(search('', {service: 'clinic'}, 'cross').size, 0);
+for (const area of ['Cupertino', '库比蒂诺', 'Napa County', '94509']) {
+  assert(search(area, {service: 'clinic'}, 'cross').has('nine-lives-tnr'), area);
+}
+assert(search('', {county: 'Contra Costa', service: 'clinic'}, 'cross').has('nine-lives-tnr'));
+const napaTravel = search('Yountville', {service: 'clinic'}, 'cross');
+assert(napaTravel.has('animal-fix-clinic'));
+assert(napaTravel.has('nine-lives-tnr'));
+assert.match(element('#cross-area-grid').innerHTML, /coverage-note[^>]*>crossAreaConfirmed</);
+assert(!napaTravel.has('nine-lives-voucher'));
+assert(!napaTravel.has('contra-costa-animal-services'));
+assert(search('San Mateo County').has('nine-lives-voucher'));
+assert(!search('Antioch').has('nine-lives-voucher'));
+
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');

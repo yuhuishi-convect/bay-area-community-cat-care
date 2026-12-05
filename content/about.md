@@ -13,10 +13,13 @@ Copy a similar file from `content/resources/`, use a short unique filename such 
 
 - `title`: public name shown on the listing.
 - `county`: primary county, for display and fallback.
-- `counties`: every county where cats can qualify. These values automatically populate the county selector.
+- `counties`: counties used for ordinary county browsing; a listing may have narrower city rules. The county selector uses the Bay Area geography table.
 - `cities`: cities or named areas served. Exact city searches match these names.
 - `countywide`: set to `true` only when the program serves the listed counties broadly. This makes it show up even when an eligible city isn’t named in `cities`.
 - `excluded_cities`: optionally list any documented exceptions to a program’s coverage. These locations are omitted from city searches even if they appear in `cities`.
+- `coverage`: structured search rules, separate from the clinic address and any voucher’s rules. Set `counties`, `localities`, `countywide`, or `excluded_localities` here to override the corresponding legacy fields above. Omitted keys inherit the existing fields.
+  - `coverage.cross_area: confirmed` means the provider expressly accepts community cats outside its listed area. `confirm` means it is a credible option but the provider has not stated its wider catchment; the finder tells people to call. Omit the field (or use `none`) for restricted programs and when evidence is insufficient.
+  - Cross-area alternatives appear below local results for a recognized city, county, or ZIP, never as a cross-area voucher or owned-cat match. Keep geographically restricted discounts in their own listings.
 - `type`: `TNR`, `Voucher`, `Owned-cat clinic`, or `Owned-cat assistance`. Owned-cat records are hidden in the interactive finder until “Also show owned-cat options” is selected.
 - `services`: one or more of `surgery`, `tnr-help`, `trap-loans`, and `vouchers`. “Surgery clinics” requires `surgery`; “Get local help” shows the other three services. Only use `surgery` for a provider operating a surgery service, not an organization that merely arranges a referral. A clinic may also offer trap loans or local help.
 - `cost`, `booking`, `eligibility`, `details`: concise, verified visitor-facing facts. Use “Contact to confirm” when the provider does not publish a fee or current availability.
