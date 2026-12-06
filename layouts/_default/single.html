@@ -13,7 +13,7 @@
       <div class="detail-cost"><span data-i18n="costLabel">TYPICAL COST</span><strong>{{ .Params.cost }}</strong></div>
       <div class="detail-columns">
         <section><h2>{{ if in .Params.services "surgery" }}<span data-i18n="howToBook">How to book</span>{{ else }}<span data-i18n="requestHelp">Request help</span>{{ end }}</h2><p>{{ .Params.booking }}</p><a class="primary-link" href="{{ .Params.booking_url }}" target="_blank" rel="noopener">{{ if in (slice "paused" "unconfirmed") .Params.status }}<span data-i18n="checkStatus">Check status</span>{{ else if in .Params.services "surgery" }}<span data-i18n="openBooking">Open booking information</span>{{ else }}<span data-i18n="requestHelp">Request help</span>{{ end }} ↗</a></section>
-        <section><h2 data-i18n="whoCanUse">Who can use this</h2><p>{{ .Params.eligibility }}</p><h2 data-i18n="serviceDetails">Service details</h2><p>{{ .Params.details }}</p></section>
+        <section><h2 data-i18n="whoCanUse">Who can use this</h2><p>{{ .Params.eligibility }}</p><h2 data-i18n="serviceDetails">Service details</h2><p>{{ .Params.details }}</p>{{ .Content }}</section>
       </div>
       {{ with .Params.related }}
       <section class="related-resources"><h2 data-i18n="relatedPrograms">Related programs</h2><div>{{ range . }}{{ with $.Site.GetPage (printf "/resources/%s" .) }}<a href="{{ .RelPermalink }}">{{ .Title }} <span>↗</span></a>{{ end }}{{ end }}</div></section>
