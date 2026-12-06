@@ -19,7 +19,7 @@
         <div class="resource-index">
           {{ range $resources.ByTitle }}{{ if in .Params.counties $county }}
           <a href="{{ .RelPermalink }}">
-            <p class="index-audience">{{ if hasPrefix .Params.type "Owned-cat" }}<span data-i18n="ownedCatBadge">Owned cats</span>{{ else }}<span data-i18n="communityCatBadge">Community cats</span>{{ end }}{{ if eq .Params.status "paused" }} · <span data-i18n="paused">Temporarily paused</span>{{ else if eq .Params.status "limited" }} · <span data-i18n="limited">Limited access</span>{{ end }}</p>
+            <p class="index-audience">{{ if hasPrefix .Params.type "Owned-cat" }}<span data-i18n="ownedCatBadge">Owned cats</span>{{ else }}<span data-i18n="communityCatBadge">Community cats</span>{{ end }}{{ if eq .Params.status "paused" }} · <span data-i18n="paused">Temporarily paused</span>{{ else if eq .Params.status "limited" }} · <span data-i18n="limited">Limited access</span>{{ else if eq .Params.status "unconfirmed" }} · <span data-i18n="availabilityUnconfirmed">Availability unconfirmed</span>{{ end }}</p>
             <h3>{{ .Title }} <span aria-hidden="true">↗</span></h3>
             {{ partial "services.html" . }}
             <p>{{ .Params.location }}</p><p>{{ .Params.cost }}</p>

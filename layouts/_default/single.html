@@ -8,11 +8,11 @@
       <p class="eyebrow muted">{{ .Params.type }} · {{ delimit .Params.counties ", " }} COUNTY</p>
       <h1>{{ .Title }}</h1>
       {{ partial "services.html" . }}
-      {{ if eq .Params.status "paused" }}<p class="detail-status"><span data-i18n="paused">Temporarily paused</span></p>{{ else if eq .Params.status "limited" }}<p class="detail-status"><span data-i18n="limited">Limited access</span></p>{{ end }}
+      {{ if eq .Params.status "paused" }}<p class="detail-status"><span data-i18n="paused">Temporarily paused</span></p>{{ else if eq .Params.status "limited" }}<p class="detail-status"><span data-i18n="limited">Limited access</span></p>{{ else if eq .Params.status "unconfirmed" }}<p class="detail-status"><span data-i18n="availabilityUnconfirmed">Availability unconfirmed</span></p>{{ end }}
       <p class="detail-location">{{ .Params.location }}</p>
       <div class="detail-cost"><span data-i18n="costLabel">TYPICAL COST</span><strong>{{ .Params.cost }}</strong></div>
       <div class="detail-columns">
-        <section><h2>{{ if in .Params.services "surgery" }}<span data-i18n="howToBook">How to book</span>{{ else }}<span data-i18n="requestHelp">Request help</span>{{ end }}</h2><p>{{ .Params.booking }}</p><a class="primary-link" href="{{ .Params.booking_url }}" target="_blank" rel="noopener">{{ if eq .Params.status "paused" }}<span data-i18n="checkStatus">Check status</span>{{ else if in .Params.services "surgery" }}<span data-i18n="openBooking">Open booking information</span>{{ else }}<span data-i18n="requestHelp">Request help</span>{{ end }} ↗</a></section>
+        <section><h2>{{ if in .Params.services "surgery" }}<span data-i18n="howToBook">How to book</span>{{ else }}<span data-i18n="requestHelp">Request help</span>{{ end }}</h2><p>{{ .Params.booking }}</p><a class="primary-link" href="{{ .Params.booking_url }}" target="_blank" rel="noopener">{{ if in (slice "paused" "unconfirmed") .Params.status }}<span data-i18n="checkStatus">Check status</span>{{ else if in .Params.services "surgery" }}<span data-i18n="openBooking">Open booking information</span>{{ else }}<span data-i18n="requestHelp">Request help</span>{{ end }} ↗</a></section>
         <section><h2 data-i18n="whoCanUse">Who can use this</h2><p>{{ .Params.eligibility }}</p><h2 data-i18n="serviceDetails">Service details</h2><p>{{ .Params.details }}</p></section>
       </div>
       {{ with .Params.related }}
