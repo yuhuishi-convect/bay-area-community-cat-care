@@ -157,12 +157,12 @@
   function card(item) {
     const isTnr = ['TNR','Voucher'].includes(item.type);
     const badge = isTnr ? t('communityCatBadge') : t('ownedCatBadge');
-    const status = item.status ? `<span class="status-pill ${item.status === 'paused' ? 'paused' : ''}">${esc(item.status === 'paused' ? t('paused') : item.status === 'limited' ? t('limited') : item.status)}</span>` : '';
+    const status = item.status ? `<span class="status-pill ${item.status === 'paused' ? 'paused' : ''}">${esc(item.status === 'paused' ? t('paused') : item.status === 'limited' ? t('limited') : item.status === 'unconfirmed' ? t('availabilityUnconfirmed') : item.status)}</span>` : '';
     const cityTags = (item.cities || []).slice(0, 3).map(x => `<span>${esc(x)}</span>`).join('');
     const countyTags = (item.counties || []).map(x => `<span>${esc(x)} ${esc(t('county'))}</span>`).join('');
     const bookUrl = item.bookingUrl || item.website || item.sourceUrl;
     const isClinic = (item.services || []).includes('surgery');
-    const buttonText = item.status === 'paused' ? t('checkStatus') : isClinic ? t('bookingDetails') : t('requestHelp');
+    const buttonText = ['paused', 'unconfirmed'].includes(item.status) ? t('checkStatus') : isClinic ? t('bookingDetails') : t('requestHelp');
     const crossArea = serviceAreas.get(item).crossArea;
     const coverageNote = crossArea === 'confirmed' ? t('crossAreaConfirmed') :
       crossArea === 'confirm' ? t('crossAreaCheck') : '';
@@ -196,7 +196,7 @@
       if (group === 'local') local.push(item);
       if (group === 'crossArea') additional.push(item);
     }
-    const order = (a,b) => Number(a.status === 'paused') - Number(b.status === 'paused') ||
+    const order = (a,b) => Number(['paused', 'unconfirmed'].includes(a.status)) - Number(['paused', 'unconfirmed'].includes(b.status)) ||
       localScore(b) - localScore(a) || Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.name.localeCompare(b.name);
     local.sort(order);
     additional.sort((a,b) => Number(serviceAreas.get(a).crossArea === 'confirm') -

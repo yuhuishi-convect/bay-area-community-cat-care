@@ -129,4 +129,16 @@ assert(!napaTravel.has('contra-costa-animal-services'));
 assert(search('San Mateo County').has('nine-lives-voucher'));
 assert(!search('Antioch').has('nine-lives-voucher'));
 
+for (const city of ['Pacifica', 'Menlo Park', 'East Palo Alto']) {
+  check(city, ['peninsula-humane-society'], [], {service: 'clinic'});
+}
+check('Palo Alto', [], ['peninsula-humane-society'], {service: 'clinic'});
+assert(!search('Palo Alto', {service: 'clinic'}, 'cross').has('peninsula-humane-society'));
+check('Fairfield', ['solano-feral-cat-group', 'solano-county-tnr'], [], {service: 'clinic'});
+assert.match(element('#resource-grid').innerHTML, /availabilityUnconfirmed/);
+check('Fairfield', ['solano-feral-cat-group'], ['solano-county-tnr'], {service: 'help'});
+const sf = window.directoryResources.find(item => item.permalink.includes('/sf-spca/'));
+assert.match(sf.booking, /Tuesday–Friday/);
+assert.match(sf.details, /Tuesday–Saturday.*no deposit/i);
+
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');

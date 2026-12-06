@@ -6,15 +6,16 @@ cities: [Fairfield, Vacaville, Vallejo, Suisun City, Dixon]
 type: TNR
 services: ["surgery"]
 countywide: true
-cost: "Public TNR paused; confirm pricing after reopening"
-booking: "Call (707) 784-1356 or email AnimalCareClinic@SolanoCounty.gov before trapping."
-eligibility: "Solano County residents; unowned feral/community cats only. One household appointment per week when the program is open."
-details: "Public spay/neuter services are paused until further notice because of veterinary staffing vacancies. Contact staff for openings or referrals; the county's community cat page explains local TNR policy."
+cost: "$35 TNR listed; confirm availability and fees"
+booking: "Check the county’s TNR sign-up links, then confirm the appointment with staff before trapping. Call (707) 784-1356 or email AnimalCareClinic@SolanoCounty.gov."
+eligibility: "Solano County residents who are not affiliated with a rescue; unowned community cats only. One appointment per household per week."
+details: "The county page still displays a public spay/neuter pause notice but also posts TNR sign-up dates. Current slots are not confirmed. Ask about the next clinic and check Solano Feral Cat Group for partner-clinic transport."
 booking_url: "https://www.solanocounty.gov/government/sheriff-coroner/animal-care-services/low-cost-clinic"
 website: "https://www.solanocounty.gov/government/sheriff-coroner/animal-care-services/community-cat-program"
 source_url: "https://www.solanocounty.gov/government/sheriff-coroner/animal-care-services/low-cost-clinic"
 verified: "Dec 5, 2026"
 location: "Fairfield"
 phone: "707-784-1356"
-status: paused
+status: unconfirmed
+related: [solano-feral-cat-group]
 ---
