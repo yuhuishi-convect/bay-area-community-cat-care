@@ -107,3 +107,9 @@ The education page draws on [Alley Cat Allies’ TNR overview](https://www.alley
 
 - [Sonoma Cat Rescue](https://sonomacatrescue.org/) links to its dedicated [community-cat TNR request form](https://form.jotform.com/262227619164156), distinct from its owned-pet intake. The finder now links directly to the form; this does not imply open appointments.
 - [Napa Humane](https://napahumane.org/our-work/community-cats/spayneuter-our-services/) accepts texts from Monday until a single weekly cutoff on Thursday at 11 a.m. Pacific. The $55 Napa County resident package and next-week lottery are unchanged.
+
+### December 8, 2026: Tri-City trapping help
+
+- [Ohlone Humane Society](https://ohlonehumanesociety.org/tnr/) lists a separate volunteer trapping and spay/neuter-help [request form](https://docs.google.com/forms/d/e/1FAIpQLSd-E3SCqrw65moF-RFSXZfG2ED7AjIYWrQdBD5pXRqsJyc0cQ/viewform) for Fremont, Newark, and Union City. The volunteer request is waitlisted and does not reserve surgery. The [voucher route](https://ohlonehumanesociety.org/spay-neuter-assistance/) remains separate and requires a partner clinic appointment first.
+- Fremont’s indexed city page describes a last-Thursday city form, but direct access returned HTTP 403 and holiday availability was not independently verified. Do not infer Newark or Union City eligibility for the city workflow.
+- Solano County’s pause notice still coexists with its public sign-up schedule; existing unconfirmed status remains in place.
