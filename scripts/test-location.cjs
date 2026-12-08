@@ -141,4 +141,13 @@ const sf = window.directoryResources.find(item => item.permalink.includes('/sf-s
 assert.match(sf.booking, /Tuesday–Friday/);
 assert.match(sf.details, /Tuesday–Saturday.*no deposit/i);
 
+for (const city of ['Fremont', '费利蒙', 'Newark', 'Union City']) {
+  check(city, ['ohlone-tnr-help', 'ohlone-humane'], [], {service: 'help'});
+  check(city, [], ['ohlone-tnr-help', 'ohlone-humane'], {service: 'clinic'});
+}
+check('Milpitas', [], ['ohlone-tnr-help', 'ohlone-humane'], {service: 'help'});
+const ohlone = window.directoryResources.find(item => item.permalink.includes('/ohlone-tnr-help/'));
+assert.match(ohlone.bookingUrl, /^https:\/\/docs\.google\.com\/forms\//);
+assert.match(ohlone.eligibility, /waitlist/);
+
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');
