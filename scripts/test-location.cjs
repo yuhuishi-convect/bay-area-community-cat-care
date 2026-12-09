@@ -230,6 +230,12 @@ for (const item of window.directoryResources) {
 assert.equal(window.directoryResources.filter(r => r.directions.address).length, Object.keys(directionsData).length);
 search('Fremont', {service: 'clinic'});
 assert.match(element('#resource-grid').innerHTML, /destination=3832\+Peralta\+Boulevard/);
+assert.match(element('#resource-grid').innerHTML, /<p class="card-location"><a class="directions-link"[^>]*>3832 Peralta Boulevard, Fremont, CA 94536/);
+assert.doesNotMatch(element('#resource-grid').innerHTML, /class="card-actions"[^<]*(?:(?!<\/div>)[\s\S])*class="directions-link"/);
+const detailPath = path.join(publicDir, 'resources', 'for-paws-spay-neuter', 'index.html');
+if (require('node:fs').existsSync(detailPath)) {
+  assert.match(readFileSync(detailPath, 'utf8'), /<p class=["']?detail-location["']?><a class=["']?directions-link["']?[^>]*>3832 Peralta Boulevard, Fremont, CA 94536/);
+}
 search('Cupertino', {service: 'clinic'});
 assert.doesNotMatch(element('#resource-grid').innerHTML, /destination=12425/);
 const routeFor = slug => window.directoryResources.find(item => item.permalink.endsWith('/' + slug + '/')).directions.url;

@@ -102,5 +102,4 @@ footer { font-size: 13px; line-height: 1.5; }
 .booking-release { margin: 0 0 12px; padding: 9px 11px; color: #294e40; background: #eef4ea; border-radius: 7px; font-size: 13px; line-height: 1.45; }
 .booking-release span { display: block; margin-top: 3px; }
 
-.directions-link { display: inline-flex; align-items: center; gap: 4px; color: #294e40; font-size: 13px; font-weight: 700; min-height: 36px; text-decoration: underline; text-underline-offset: 2px; }
-.card-actions { flex-wrap: wrap; }
+.directions-link { display: inline-flex; align-items: center; gap: 4px; color: #294e40; font: inherit; font-weight: 600; min-height: 32px; text-decoration: underline; text-underline-offset: 2px; }

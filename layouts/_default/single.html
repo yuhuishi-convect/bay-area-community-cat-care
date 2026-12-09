@@ -11,7 +11,7 @@
       {{ if eq .Params.status "paused" }}<p class="detail-status"><span data-i18n="paused">Temporarily paused</span></p>{{ else if eq .Params.status "limited" }}<p class="detail-status"><span data-i18n="limited">Limited access</span></p>{{ else if eq .Params.status "unconfirmed" }}<p class="detail-status"><span data-i18n="availabilityUnconfirmed">Availability unconfirmed</span></p>{{ end }}
       {{ $directions := partial "clinic-directions.html" . }}
       {{ with $directions }}
-      <p class="detail-location">{{ .address }} · <a class="directions-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer"><span data-i18n="mapsDirections">Google Maps directions</span> <span aria-hidden="true">↗</span></a></p>
+      <p class="detail-location"><a class="directions-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .address }} <span aria-hidden="true">↗</span><span class="sr-only"> (<span data-i18n="mapsDirections">Google Maps directions</span>)</span></a></p>
       {{ else }}<p class="detail-location">{{ .Params.location }}</p>{{ end }}
       <div class="detail-cost"><span data-i18n="costLabel">TYPICAL COST</span><strong>{{ .Params.cost }}</strong></div>
       <div class="detail-columns">
