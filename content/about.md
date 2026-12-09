@@ -25,6 +25,7 @@ Copy a similar file from `content/resources/`, use a short unique filename such 
 - `cost`, `booking`, `eligibility`, `details`: concise, verified visitor-facing facts. Use “Contact to confirm” when the provider does not publish a fee or current availability.
 - `booking_url`, `website`, `source_url`: direct links to booking instructions, the provider, and the page that supports the listing. These can point to the same page when appropriate.
 - `availability` (optional): for an official booking/status page, use its HTTPS `url`. Only add `release_at` (ISO timestamp including offset), `appointment_month` (YYYY-MM), and `checked_on` (YYYY-MM-DD) for a clinic-published release. The finder hides the notice at the release time but retains the provider link. This is not a live calendar or an indication that slots are open.
+- Directions use `data/clinic-directions.json`, keyed by resource slug. Add only a provider-verified, public surgery or drop-off address with its authoritative HTTPS `source` and `verified_on` date. Do not use an organization's mailing address, service area, or an unconfirmed location for mobile, partner, or rotating clinics.
 - `verified`: date checked, for example `Sep 26, 2026`.
 - `featured`: optional `true` to raise a listing when nearby options have equal match strength.
 - `status`: optional `paused` when the provider explicitly reports that a service is temporarily unavailable, or `limited` for restricted access (such as rescue partners only). Paused records sort after other matching options.

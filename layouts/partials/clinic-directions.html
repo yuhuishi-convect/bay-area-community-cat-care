@@ -1,0 +1,10 @@
+{{- /* Only reviewed appointment destinations, never infer from display location. */ -}}
+{{- $result := dict -}}
+{{- if and (eq .Section "resources") (in (.Params.services | default (slice)) "surgery") -}}
+  {{- with index (index hugo.Data "clinic-directions") .File.ContentBaseName -}}
+    {{- if and .address .source .verified_on -}}
+      {{- $result = dict "address" .address "url" (printf "https://www.google.com/maps/dir/?api=1&destination=%s" (urlquery .address)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

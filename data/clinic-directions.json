@@ -1,0 +1,122 @@
+{
+  "animal-fix-clinic": {
+    "address": "910 San Pablo Avenue, Pinole, CA 94564",
+    "source": "https://animalfixclinic.org/clinic-info",
+    "verified_on": "2026-12-08"
+  },
+  "contra-costa-animal-services": {
+    "address": "4800 Imhoff Place, Martinez, CA 94553",
+    "source": "https://www.contracosta.ca.gov/DocumentCenter/View/83792",
+    "verified_on": "2026-12-08"
+  },
+  "east-bay-spca-tnr": {
+    "address": "410 Hegenberger Road, Oakland, CA 94621",
+    "source": "https://eastbayspca.org/vet-clinic/spay-neuter",
+    "verified_on": "2026-12-08"
+  },
+  "for-paws-spay-neuter": {
+    "address": "3832 Peralta Boulevard, Fremont, CA 94536",
+    "source": "https://forpawsspayneuter.wordpress.com/",
+    "verified_on": "2026-12-08"
+  },
+  "forgotten-felines-sonoma": {
+    "address": "1814 Empire Industrial Court, Santa Rosa, CA",
+    "source": "https://www.forgottenfelines.com/faq",
+    "verified_on": "2026-12-08"
+  },
+  "furry-friends-antioch-tnr": {
+    "address": "708 West 2nd Street, Antioch, CA 94509",
+    "source": "https://www.furryfriendspetrelief.com/services/feralspayneuter",
+    "verified_on": "2026-12-08"
+  },
+  "hayward-animal-services": {
+    "address": "16 Barnes Court, Hayward, CA 94544",
+    "source": "https://www.haywardanimals.org/spay-and-neuter",
+    "verified_on": "2026-12-08"
+  },
+  "joybound-owned-clinic": {
+    "address": "2890 Mitchell Drive, Walnut Creek, CA 94598",
+    "source": "https://joybound.org/services/spay-and-neuter/",
+    "verified_on": "2026-12-08"
+  },
+  "marin-humane": {
+    "address": "171 Bel Marin Keys Boulevard, Novato, CA 94949",
+    "source": "https://marinhumane.org/get-help/veterinary-services/spay-neuter-clinic/",
+    "verified_on": "2026-12-08"
+  },
+  "napa-humane": {
+    "address": "3265 California Boulevard, Napa, CA 94558",
+    "source": "https://napahumane.org/our-work/community-cats/spayneuter-our-services/",
+    "verified_on": "2026-12-08"
+  },
+  "nine-lives-tnr": {
+    "address": "749 Brewster Avenue, Redwood City, CA 94063",
+    "source": "https://www.ninelives.org/low-cost-services/",
+    "verified_on": "2026-12-08"
+  },
+  "owned-napa-humane": {
+    "address": "3265 California Boulevard, Napa, CA 94558",
+    "source": "https://napahumane.org/our-work/spayneuter-vaccinations-microchipping/clinic-fees/",
+    "verified_on": "2026-12-08"
+  },
+  "owned-pet-clinics": {
+    "address": "1380 Fitzgerald Drive, Pinole, CA 94564",
+    "source": "https://berkeleyhumane.org/spay-the-bay/",
+    "verified_on": "2026-12-08"
+  },
+  "peninsula-humane-society": {
+    "address": "12 Airport Boulevard, San Mateo, CA 94401",
+    "source": "https://phs-spca.org/feral-cats/",
+    "verified_on": "2026-12-08"
+  },
+  "pets-in-need-tnr": {
+    "address": "3281 East Bayshore Road, Palo Alto, CA 94303",
+    "source": "https://www.petsinneed.org/contact-us/",
+    "verified_on": "2026-12-08"
+  },
+  "pets-lifeline-owned-clinic": {
+    "address": "19686 Eighth Street East, Sonoma, CA 95476",
+    "source": "https://www.petslifeline.org/spay-neuter-clinic",
+    "verified_on": "2026-12-08"
+  },
+  "rohnert-park-fix-it-clinic": {
+    "address": "301 J Rogers Lane, Rohnert Park, CA 94928",
+    "source": "https://rpanimalshelter.org/us/",
+    "verified_on": "2026-12-08"
+  },
+  "san-jose-tnr": {
+    "address": "2750 Monterey Road, San José, CA 95111",
+    "source": "https://www.sanjoseca.gov/your-government/departments-offices/animal-care-services/services/tnr",
+    "verified_on": "2026-12-08"
+  },
+  "santa-clara-county-tnr": {
+    "address": "12425 Monterey Road, San Martin, CA 95046",
+    "source": "https://files.santaclaracounty.gov/migrated/FY2023-2024-2032-2033-Ten-Yr-Capital-Improvement-Plan.pdf#page=43",
+    "verified_on": "2026-12-08"
+  },
+  "sf-spca": {
+    "address": "201 Alabama Street, San Francisco, CA 94103",
+    "source": "https://www.sfspca.org/about/impact-results/community-cats/",
+    "verified_on": "2026-12-08"
+  },
+  "solano-county-tnr": {
+    "address": "2510 Clay Bank Road, Fairfield, CA 94533",
+    "source": "https://www.solanocounty.gov/government/sheriff-coroner/animal-care-services/general-information",
+    "verified_on": "2026-12-08"
+  },
+  "sonoma-humane-owned-clinic": {
+    "address": "5345 Highway 12 West, Santa Rosa, CA 95407",
+    "source": "https://humanesocietysoco.org/about/hours-locations/",
+    "verified_on": "2026-12-08"
+  },
+  "svaca-tnr": {
+    "address": "3370 Thomas Road, Santa Clara, CA 95054",
+    "source": "https://www.svaca.com/services/spay-and-neuter",
+    "verified_on": "2026-12-08"
+  },
+  "valley-humane-tnr": {
+    "address": "120 Spring Street, Pleasanton, CA 94566",
+    "source": "https://valleyhumane.org/surgery-center/",
+    "verified_on": "2026-12-08"
+  }
+}
