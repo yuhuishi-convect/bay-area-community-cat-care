@@ -43,3 +43,5 @@ The directory-wide coverage-review date is recorded in `hugo.toml` (`params.last
 ## Visitor paths
 
 The site centers on Learn TNR (`/learn-tnr/`), Get local help, and Find surgery clinics. Location and `services` determine the finder results; owned-cat records are optional. Supported service values are `surgery`, `tnr-help`, `trap-loans`, and `vouchers`. The county directory (`/resources/`) renders real HTML links to every listing, independent of JavaScript. Google verification is in the shared head template, with canonical URLs and descriptive titles on detail pages.
+
+Shared finder links accept `lang=en`, `lang=es`, and `lang=zh-CN`. An explicit language overrides a saved preference for that navigation without changing the saved preference. The selector updates the current URL and saves the language when changed by the visitor.

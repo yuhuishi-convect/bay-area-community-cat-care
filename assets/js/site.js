@@ -154,25 +154,62 @@
     if (mode === 'clinic' && !(item.services || []).includes('surgery')) return false;
     return true;
   }
+  const availabilityLink = availability => typeof availability?.url === 'string' &&
+    /^https:\/\//i.test(availability.url) ? availability.url : null;
+  function bookingRelease(availability) {
+    if (!availabilityLink(availability)) return '';
+    const {release_at: releaseAt, appointment_month: month, checked_on: checkedOn} = availability;
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(releaseAt) ||
+        !/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month) || !/^\d{4}-\d{2}-\d{2}$/.test(checkedOn)) return '';
+    const release = Date.parse(releaseAt), checked = Date.parse(checkedOn);
+    if (!Number.isFinite(release) || !Number.isFinite(checked) || Date.now() >= release ||
+        checked > Date.now() || checked >= release) return '';
+    const language = window.siteI18n?.language || 'en';
+    const format = (date, options) => new Intl.DateTimeFormat(language, options).format(date);
+    return `<p class="booking-release" data-booking-expiry="${release}">
+      <strong>${esc(t('publishedRelease', {
+        month: format(Date.parse(month + '-01'), {month: 'long', year: 'numeric', timeZone: 'UTC'}),
+        release: format(release, {dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Los_Angeles'})
+      }))}</strong>
+      <span>${esc(t('releaseChecked', {date: format(checked, {dateStyle: 'medium', timeZone: 'UTC'})}))}</span>
+    </p>`;
+  }
+  let releaseTimer;
+  function expireBookingNotices() {
+    window.clearTimeout?.(releaseTimer);
+    const now = Date.now();
+    let next = Infinity;
+    document.querySelectorAll('[data-booking-expiry]').forEach(element => {
+      const expiry = Number(element.dataset.bookingExpiry);
+      if (expiry <= now) element.remove();
+      else next = Math.min(next, expiry);
+    });
+    if (Number.isFinite(next)) releaseTimer = window.setTimeout(expireBookingNotices, Math.min(next - now, 86400000));
+  }
+  window.addEventListener?.('pageshow', expireBookingNotices);
+  document.addEventListener('visibilitychange', expireBookingNotices);
   function card(item) {
     const isTnr = ['TNR','Voucher'].includes(item.type);
     const badge = isTnr ? t('communityCatBadge') : t('ownedCatBadge');
     const status = item.status ? `<span class="status-pill ${item.status === 'paused' ? 'paused' : ''}">${esc(item.status === 'paused' ? t('paused') : item.status === 'limited' ? t('limited') : item.status === 'unconfirmed' ? t('availabilityUnconfirmed') : item.status)}</span>` : '';
     const cityTags = (item.cities || []).slice(0, 3).map(x => `<span>${esc(x)}</span>`).join('');
     const countyTags = (item.counties || []).map(x => `<span>${esc(x)} ${esc(t('county'))}</span>`).join('');
-    const bookUrl = item.bookingUrl || item.website || item.sourceUrl;
+    const availabilityUrl = availabilityLink(item.availability);
+    const bookUrl = availabilityUrl || item.bookingUrl || item.website || item.sourceUrl;
+    const detailUrl = window.siteI18n?.withLanguage?.(item.permalink) || item.permalink;
     const isClinic = (item.services || []).includes('surgery');
-    const buttonText = ['paused', 'unconfirmed'].includes(item.status) ? t('checkStatus') : isClinic ? t('bookingDetails') : t('requestHelp');
+    const buttonText = ['paused', 'unconfirmed'].includes(item.status) ? t('checkStatus') : availabilityUrl ? t('checkAvailability') : isClinic ? t('bookingDetails') : t('requestHelp');
     const crossArea = serviceAreas.get(item).crossArea;
     const coverageNote = crossArea === 'confirmed' ? t('crossAreaConfirmed') :
       crossArea === 'confirm' ? t('crossAreaCheck') : '';
     const serviceTags = (item.services || []).map(service => `<span>${esc(t({'surgery':'surgeryClinics','tnr-help':'localSupport','trap-loans':'trapLoans','vouchers':'funding'}[service]))}</span>`).join('');
     return `<article class="resource-card ${item.featured ? 'featured-card' : ''}">
       <div class="card-top"><span class="kind-pill ${isTnr ? 'kind-tnr' : 'kind-owned'}"><i></i>${badge}</span>${status}</div>
-      <h3><a class="card-title-link" href="${esc(item.permalink)}">${esc(item.name)}</a></h3><p class="card-location">${esc(item.location || [...(item.cities || []), ...(item.counties || []).map(x => x + ' County')].join(' · '))}</p>
+      <h3><a class="card-title-link" href="${esc(detailUrl)}">${esc(item.name)}</a></h3><p class="card-location">${esc(item.location || [...(item.cities || []), ...(item.counties || []).map(x => x + ' County')].join(' · '))}</p>
       <div class="card-cost"><span class="cost-label">${esc(t('costLabel'))}</span><strong>${esc(item.cost)}</strong></div>
       <p class="card-detail">${esc(item.details)}</p>
       ${coverageNote ? `<p class="coverage-note ${crossArea === 'confirm' ? 'coverage-check' : ''}">${esc(coverageNote)}</p>` : ''}
+      ${bookingRelease(item.availability)}
       <div class="service-tags">${serviceTags}</div>
       <details class="card-more"><summary>${esc(t(isClinic ? 'bookingEligibility' : 'helpEligibility'))}</summary><div class="card-info"><div><span class="info-icon">↗</span><p><b>${esc(t(isClinic ? 'howToBook' : 'requestHelp'))}</b>${esc(item.booking)}</p></div><div><span class="info-icon">◎</span><p><b>${esc(t('whoCanUse'))}</b>${esc(item.eligibility)}</p></div></div>
       </details><div class="card-tags">${countyTags}${cityTags}</div>
@@ -203,6 +240,7 @@
       Number(serviceAreas.get(b).crossArea === 'confirm') || order(a,b));
     grid.innerHTML = local.map(card).join('');
     crossAreaGrid.innerHTML = additional.map(card).join('');
+    expireBookingNotices();
     const total = local.length + additional.length;
     count.textContent = t(total === 1 ? 'programOne' : 'programMany', {count: total});
     empty.hidden = total > 0;

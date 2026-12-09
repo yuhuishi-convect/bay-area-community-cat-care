@@ -37,9 +37,11 @@ for (const item of window.directoryResources) {
   }
 }
 
+let testTime;
+class FinderDate extends Date { static now() { return testTime ?? Date.now(); } }
 function search(query, extra = {}, group = "local") {
   dom.clear();
-  vm.runInNewContext(site, { document, window, URLSearchParams, location: { search: new URLSearchParams({q: query, ...extra}).toString() } });
+  vm.runInNewContext(site, { document, window, URLSearchParams, Date: FinderDate, location: { search: new URLSearchParams({q: query, ...extra}).toString() } });
   const target = group === 'cross' ? '#cross-area-grid' : '#resource-grid';
   const links = [...element(target).innerHTML.matchAll(/class="card-title-link" href="([^"]+)"/g)];
   return new Set(links.map(([, href]) => href.split('/').filter(Boolean).at(-1)));
@@ -149,5 +151,61 @@ check('Milpitas', [], ['ohlone-tnr-help', 'ohlone-humane'], {service: 'help'});
 const ohlone = window.directoryResources.find(item => item.permalink.includes('/ohlone-tnr-help/'));
 assert.match(ohlone.bookingUrl, /^https:\/\/docs\.google\.com\/forms\//);
 assert.match(ohlone.eligibility, /waitlist/);
+
+const animalFix = window.directoryResources.find(item => item.permalink.endsWith('/animal-fix-clinic/'));
+const notice = animalFix.availability;
+const releaseTime = Date.parse(notice.release_at);
+testTime = releaseTime - 1;
+search('Antioch', {service: 'clinic'});
+assert.match(element('#resource-grid').innerHTML, /class="booking-release"/);
+for (const now of [releaseTime, releaseTime + 1]) {
+  testTime = now;
+  search('Antioch', {service: 'clinic'});
+  const html = element('#resource-grid').innerHTML;
+  assert.doesNotMatch(html, /class="booking-release"/);
+  assert.match(html, /https:\/\/animalfixclinic.org\/clinic-info[^>]*>checkAvailability/);
+}
+testTime = releaseTime - 1;
+for (const bad of [{...notice, release_at: 'not-a-date'}, {...notice, appointment_month: '2027-13'}, null]) {
+  animalFix.availability = bad;
+  search('Antioch', {service: 'clinic'});
+  assert.doesNotMatch(element('#resource-grid').innerHTML, /class="booking-release"/);
+}
+animalFix.availability = notice;
+
+const languageRef = html.match(/<script\s+src=["']?([^"'\s>]*\/js\/i18n\.[^"'\s>]+)["']?/)[1];
+const languageScript = readFileSync(path.join(publicDir, 'js', path.basename(languageRef)), 'utf8');
+function openLanguageLink(queryLang, saved, blocked = false) {
+  const handlers = {};
+  const selector = { addEventListener(name, connect) { handlers[name] = connect; } };
+  const page = { documentElement: {}, title: 'Finder', querySelector: () => selector, querySelectorAll: () => [],
+    dispatchEvent() {}, addEventListener(name, connect) { handlers[name] = connect; } };
+  const location = new URL('https://tnr.yuhui.sh/?q=Fremont&service=help' +
+    (queryLang ? '&lang=' + encodeURIComponent(queryLang) : '') + '#finder');
+  const localStorage = {
+    getItem() { if (blocked) throw Error('blocked'); return saved; },
+    setItem(key, value) { if (blocked) throw Error('blocked'); saved = value; }
+  };
+  const globals = { window: {}, document: page, location, localStorage, URL, URLSearchParams, CustomEvent: class {},
+    history: { replaceState(_, _title, address) { location.href = address.toString(); } } };
+  vm.runInNewContext(languageScript, globals);
+  handlers.DOMContentLoaded();
+  return { page, selector, handlers, location, saved: () => saved, i18n: globals.window.siteI18n };
+}
+const linked = openLanguageLink('zh-CN', 'es');
+assert.equal(linked.page.documentElement.lang, 'zh-CN');
+assert.equal(linked.saved(), 'es');
+assert.equal(linked.i18n.withLanguage('/resources/ohlone-tnr-help/'), '/resources/ohlone-tnr-help/?lang=zh-CN');
+assert.equal(linked.i18n.withLanguage('https://animalfixclinic.org/clinic-info'), 'https://animalfixclinic.org/clinic-info');
+linked.selector.value = 'en'; linked.handlers.change();
+assert.equal(linked.location.searchParams.get('lang'), 'en');
+assert.equal(linked.location.searchParams.get('q'), 'Fremont');
+assert.equal(linked.location.searchParams.get('service'), 'help');
+assert.equal(linked.location.hash, '#finder');
+assert.equal(linked.saved(), 'en');
+assert.equal(openLanguageLink('bad', 'es').page.documentElement.lang, 'es');
+assert.equal(openLanguageLink('constructor', 'es').page.documentElement.lang, 'es');
+assert.equal(openLanguageLink(null, null, true).page.documentElement.lang, 'en');
+assert.equal(openLanguageLink('zh-CN', null, true).page.documentElement.lang, 'zh-CN');
 
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');

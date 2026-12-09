@@ -113,3 +113,7 @@ The education page draws on [Alley Cat Allies’ TNR overview](https://www.alley
 - [Ohlone Humane Society](https://ohlonehumanesociety.org/tnr/) lists a separate volunteer trapping and spay/neuter-help [request form](https://docs.google.com/forms/d/e/1FAIpQLSd-E3SCqrw65moF-RFSXZfG2ED7AjIYWrQdBD5pXRqsJyc0cQ/viewform) for Fremont, Newark, and Union City. The volunteer request is waitlisted and does not reserve surgery. The [voucher route](https://ohlonehumanesociety.org/spay-neuter-assistance/) remains separate and requires a partner clinic appointment first.
 - Fremont’s indexed city page describes a last-Thursday city form, but direct access returned HTTP 403 and holiday availability was not independently verified. Do not infer Newark or Union City eligibility for the city workflow.
 - Solano County’s pause notice still coexists with its public sign-up schedule; existing unconfirmed status remains in place.
+
+### December 8, 2026: Published booking release pilot
+
+[Animal Fix Clinic](https://animalfixclinic.org/clinic-info) says December appointments are full and its January booking opens Tuesday, December 15 at 6 a.m. Pacific. Its finder card shows that published release until the stated time and keeps the official availability link after it expires. No live slots are claimed.
