@@ -98,3 +98,6 @@ footer { font-size: 13px; line-height: 1.5; }
 .cross-area-results > p { margin: 5px 0 14px; color: #526359; font-size: 14px; line-height: 1.5; }
 .coverage-note { background: #eaf1e8; color: #294e40; border-radius: 7px; padding: 7px 10px; margin: 0 0 12px; font-size: 13px; line-height: 1.45; }
 .coverage-check { background: #f6efe2; color: #745020; }
+
+.booking-release { margin: 0 0 12px; padding: 9px 11px; color: #294e40; background: #eef4ea; border-radius: 7px; font-size: 13px; line-height: 1.45; }
+.booking-release span { display: block; margin-top: 3px; }
