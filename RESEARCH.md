@@ -117,3 +117,7 @@ The education page draws on [Alley Cat Allies’ TNR overview](https://www.alley
 ### December 8, 2026: Published booking release pilot
 
 [Animal Fix Clinic](https://animalfixclinic.org/clinic-info) says December appointments are full and its January booking opens Tuesday, December 15 at 6 a.m. Pacific. Its finder card shows that published release until the stated time and keeps the official availability link after it expires. No live slots are claimed.
+
+### December 8, 2026: Clinic directions
+
+Added source-backed Google Maps directions for fixed clinic or surgery drop-off locations. Each destination is recorded separately from service-area fields in [the directions dataset](data/clinic-directions.json). No route is inferred for a mobile, partner, or volunteer program, or when its publicly confirmed check-in location is missing. Check your appointment confirmation before traveling.

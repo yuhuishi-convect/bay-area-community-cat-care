@@ -208,4 +208,32 @@ assert.equal(openLanguageLink('constructor', 'es').page.documentElement.lang, 'e
 assert.equal(openLanguageLink(null, null, true).page.documentElement.lang, 'en');
 assert.equal(openLanguageLink('zh-CN', null, true).page.documentElement.lang, 'zh-CN');
 
+const directionsData = JSON.parse(readFileSync(path.join(__dirname, '../data/clinic-directions.json'), 'utf8'));
+for (const item of window.directoryResources) {
+  const slug = item.permalink.split('/').filter(Boolean).at(-1);
+  const record = directionsData[slug];
+  if (!record) {
+    assert(!item.directions.address && !item.directions.url, slug);
+    continue;
+  }
+  assert(item.services.includes('surgery'), slug);
+  assert.match(record.source, /^https:\/\//, slug);
+  assert.match(record.verified_on, /^\d{4}-\d{2}-\d{2}$/, slug);
+  assert.match(record.address, /^\d.*?, .*, CA(?: \d{5})?$/, slug);
+  assert.equal(item.directions.address, record.address, slug);
+  const map = new URL(item.directions.url);
+  assert.equal(map.origin + map.pathname, 'https://www.google.com/maps/dir/', slug);
+  assert.equal(map.searchParams.get('api'), '1', slug);
+  assert.equal(map.searchParams.get('destination'), record.address, slug);
+  assert(!map.searchParams.has('origin'), slug);
+}
+assert.equal(window.directoryResources.filter(r => r.directions.address).length, Object.keys(directionsData).length);
+search('Fremont', {service: 'clinic'});
+assert.match(element('#resource-grid').innerHTML, /destination=3832\+Peralta\+Boulevard/);
+search('Cupertino', {service: 'clinic'});
+assert.doesNotMatch(element('#resource-grid').innerHTML, /destination=12425/);
+const routeFor = slug => window.directoryResources.find(item => item.permalink.endsWith('/' + slug + '/')).directions.url;
+for (const slug of ['mini-cat-town-shuttle', 'bay-area-cats-surgery', 'solano-feral-cat-group', 'ohlone-humane', 'full-circle-cats', 'hssv-tnr']) assert.equal(routeFor(slug), undefined, slug);
+assert.match(routeFor('peninsula-humane-society'), /destination=12\+Airport/);
+
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');
