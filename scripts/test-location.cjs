@@ -85,6 +85,18 @@ check('Cupertino, CA', ['bay-area-cats-surgery']);
 check('Unincorporated Santa Clara County', ['santa-clara-county-tnr'], ['san-jose-tnr']);
 check('Stanford', ['santa-clara-county-tnr']);
 check('Sunnyvale', ['santa-clara-county-tnr'], ['san-jose-tnr']);
+for (const query of ['Milpitas', '米尔皮塔斯', 'Alviso']) {
+  check(query, ['hssv-tnr'], [], {service: 'clinic'});
+  assert.match(element('#resource-grid').innerHTML, /https:\/\/survey\.alchemer\.com\/s3\/8323655\/Targeted-TNR-Request-Form/);
+  check(query, [], ['hssv-tnr'], {service: 'help'});
+}
+for (const query of ['San José', '圣何塞', 'Sunnyvale', '桑尼维尔', 'Cupertino']) {
+  check(query, [], ['hssv-tnr'], {service: 'clinic'});
+}
+const hssv = window.directoryResources.find(item => item.permalink.includes('/hssv-tnr/'));
+assert.equal(hssv.status, 'limited');
+assert.equal(hssv.coverage.countywide, false);
+assert.match(hssv.eligibility, /Milpitas or Alviso.*only/);
 check('Santa Clara', ['bay-area-cats-surgery'], ['san-jose-tnr', 'santa-clara-county-tnr']);
 check('Santa Clara County', ['bay-area-cats-surgery', 'san-jose-tnr', 'santa-clara-county-tnr']);
 check('圣克拉拉县', ['bay-area-cats-surgery', 'san-jose-tnr', 'santa-clara-county-tnr']);

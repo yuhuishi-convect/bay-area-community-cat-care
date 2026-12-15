@@ -121,3 +121,7 @@ The education page draws on [Alley Cat Allies’ TNR overview](https://www.alley
 ### December 8, 2026: Clinic directions
 
 Added source-backed Google Maps directions for fixed clinic or surgery drop-off locations. Each destination is recorded separately from service-area fields in [the directions dataset](data/clinic-directions.json). No route is inferred for a mobile, partner, or volunteer program, or when its publicly confirmed check-in location is missing. Check your appointment confirmation before traveling.
+
+### December 15, 2026 — HSSV targeted colony requests
+
+- [HSSV’s program page](https://www.hssv.org/services/community-cat-spay-neuter-program/) and [linked request form](https://survey.alchemer.com/s3/8323655/Targeted-TNR-Request-Form) confirm managed colonies (3+ cats with a known feeder) in Milpitas and Alviso only. The form says staff follow up within a week; it is not a scheduler. No public fee or surgery check-in location was confirmed. This supersedes the Dec 1 pause; the separate Sunnyvale county clinic is unchanged.
