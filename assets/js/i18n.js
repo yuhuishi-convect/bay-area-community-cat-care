@@ -55,6 +55,7 @@
     if (!href || href.startsWith('#') || !supported(explicit())) return href;
     const destination = new URL(href, location.href);
     if (destination.origin !== location.origin || !['https:', 'http:'].includes(destination.protocol)) return href;
+    if (supported(destination.searchParams.get('lang'))) return href;
     destination.searchParams.set('lang', current());
     return destination.pathname + destination.search + destination.hash;
   }
@@ -79,6 +80,7 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(element => { element.placeholder = t(element.dataset.i18nPlaceholder); });
     document.querySelectorAll('[data-i18n-aria-label]').forEach(element => { element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel)); });
     document.querySelectorAll('a[href]').forEach(link => {
+      if (link.hasAttribute?.('data-fixed-language-link')) return;
       const href = link.getAttribute('href');
       const localized = withLanguage(href);
       if (localized !== href) link.setAttribute('href', localized);

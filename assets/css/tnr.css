@@ -250,3 +250,7 @@ footer { background: #edf0e4; border-color: #d3ddc9; min-height: 95px; }
     .resource-card .card-actions { align-self: stretch; }
   }
 }
+
+@media (max-width: 650px) {
+  .topbar .nav-link.guide-language-link { display: inline; white-space: nowrap; }
+}

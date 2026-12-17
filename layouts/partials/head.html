@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="Rw8MdpCSwDrIYgTqrXf65w5ax4lWW5f3Jsqbrf5G21Q" />
   <meta name="google-site-verification" content="II0okX_tQmVJQdnYkCw11kBTml1fx1j6CZLI8oAXvUY" />
-  <meta name="description" content="{{ .Site.Params.description }}">
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
@@ -17,5 +17,5 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  {{ $i18n := resources.Get "js/i18n.js" | minify | fingerprint }}<script src="{{ $i18n.RelPermalink }}" defer></script>
+  {{ if not .Params.fixed_language }}{{ $i18n := resources.Get "js/i18n.js" | minify | fingerprint }}<script src="{{ $i18n.RelPermalink }}" defer></script>{{ end }}
 </head>
