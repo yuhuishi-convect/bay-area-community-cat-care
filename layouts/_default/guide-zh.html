@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  {{ partial "head.html" . }}
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ "" | relURL }}?lang=zh-CN">湾区社区猫资源</a>
+      <div class="topbar-tools"><a class="nav-link guide-language-link" href="{{ "learn-tnr/" | relURL }}?lang=en" lang="en">English TNR basics</a></div>
+    </header>
+    <main class="detail-page learn-page">
+      <h1>{{ .Title }}</h1>
+      <p class="learn-lead">TNR 指诱捕、绝育与放归。先按猫所在的城市找资源，再确认机构的服务范围、费用和预约方式。</p>
+      <p><a class="primary-link" href="{{ "" | relURL }}?lang=zh-CN#finder">按城市查找资源 →</a> · <a href="{{ "resources/" | relURL }}?lang=zh-CN">按县浏览目录</a></p>
+      <section class="learn-plan">
+        <h2>从哪里开始？</h2>
+        <ol class="plan-list">
+          <li><h3>按猫所在的城市搜索</h3><p>可输入中文或英文城市名，也可输入邮编。按县或邮编显示的是更广的选项，不代表每个机构都接收该地点的猫。</p></li>
+          <li><h3>选最需要的服务</h3><p><a href="{{ "" | relURL }}?lang=zh-CN&amp;service=clinic#finder">找绝育服务</a>，或<a href="{{ "" | relURL }}?lang=zh-CN&amp;service=help#finder">找借笼、诱捕协助和费用补助</a>。例如：<a href="{{ "" | relURL }}?lang=zh-CN&amp;q=%E8%B4%B9%E5%88%A9%E8%92%99&amp;service=help#finder">费利蒙的本地协助</a>。</p></li>
+          <li><h3>确认预约后再行动</h3><p>提交申请不等于预约成功。诱捕或出发前，请按机构要求确认资格、费用、送达时间和地址，并安排运输及术后恢复。机构的表格和说明可能只有英文。</p></li>
+        </ol>
+      </section>
+      <section class="learn-faq">
+        <h2>常见问题</h2>
+        <details><summary>耳尖剪掉一小段是什么意思？</summary><p>这是社区猫做过绝育的常见标记。如果不确定，先向当地机构咨询，再决定是否诱捕。</p></details>
+        <details><summary>绝育后把猫送到哪里？</summary><p>按兽医的要求完成术后恢复，再把猫放归原来的地点。遇到不能安全放归的特殊情况，先咨询有经验的机构。</p></details>
+        <details><summary>猫受伤或生病怎么办？</summary><p>请尽快联系兽医或当地动物服务部门。常规绝育预约和志愿者申请表不是急救渠道。</p></details>
+        <p class="education-source"><a href="https://www.alleycat.org/our-work/trap-neuter-return/">Alley Cat Allies：TNR 简介（英文）</a> · <a href="https://bayareacats.org/trapping">Bay Area Cats：本地诱捕指南（英文）</a></p>
+      </section>
+    </main>
+  </body>
+</html>

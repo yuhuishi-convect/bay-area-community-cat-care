@@ -255,3 +255,13 @@ for (const slug of ['mini-cat-town-shuttle', 'bay-area-cats-surgery', 'solano-fe
 assert.match(routeFor('peninsula-humane-society'), /destination=12\+Airport/);
 
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');
+
+const fixedGuide = readFileSync(path.join(publicDir, 'zh-cn', 'index.html'), 'utf8');
+assert.match(fixedGuide, /<html lang=["']?zh-CN/);
+assert.match(fixedGuide, /提交申请不等于预约成功/);
+assert.doesNotMatch(fixedGuide, /<script\b/);
+assert.match(fixedGuide, /rel=["']?canonical["']? href=["']?https:\/\/[^ >"']+\/zh-cn\//);
+assert.match(fixedGuide, /lang=zh-CN&amp;q=%E8%B4%B9%E5%88%A9%E8%92%99&amp;service=help#finder/);
+assert.match(html, /href=["']?[^ >"']*\/zh-cn\/["']? lang=["']?zh-CN["']? hreflang=["']?zh-CN["']? data-fixed-language-link/);
+const chineseFinder = '/?lang=zh-CN&service=help#finder';
+assert.equal(openLanguageLink('en', 'es').i18n.withLanguage(chineseFinder), chineseFinder);
