@@ -16,3 +16,7 @@ verified: "Dec 5, 2026"
 location: "Cupertino and Sunnyvale · broader help by request"
 related: ["bay-area-cats-surgery"]
 ---
+
+For equipment only, see the provider’s [trap loan instructions](https://bayareacats.org/trapping) for Cupertino, Sunnyvale and ZIP code 95127. Outside those places, check local equipment providers. A trap loan request is separate from surgery scheduling or hands-on help.
+
+**简体中文：** 本地诱捕协助面向 Cupertino（库比蒂诺）和 Sunnyvale（桑尼维尔）。借用诱捕笼也适用于邮编 95127，请查看[借笼说明](https://bayareacats.org/trapping)。借笼、申请协助与绝育预约是不同的流程。

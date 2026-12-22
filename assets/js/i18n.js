@@ -49,6 +49,9 @@
     crossAreaConfirmed: '接收外地社区猫',
     crossAreaCheck: '请先致电，确认是否接收猫所在城市的社区猫'
   });
+  Object.assign(messages["en"], {"colonyRequest": "Submit colony TNR request", "trappingRequest": "Request trapping help", "surgeryDatesRequest": "Request surgery dates", "localTnrHelp": "Request local TNR help", "tnrAppointmentInquiry": "Ask about TNR appointments", "tnrAssistanceRequest": "Request TNR assistance", "trapLoanInfo": "Trap loan instructions", "voucherInfo": "Voucher instructions", "phoneBookingInfo": "Phone booking instructions"});
+  Object.assign(messages["es"], {"colonyRequest": "Enviar solicitud de TNR para colonia", "trappingRequest": "Solicitar ayuda para capturar", "surgeryDatesRequest": "Solicitar fechas de cirugía", "localTnrHelp": "Solicitar ayuda local de TNR", "tnrAppointmentInquiry": "Consultar citas de TNR", "tnrAssistanceRequest": "Solicitar asistencia de TNR", "trapLoanInfo": "Información sobre préstamo de trampas", "voucherInfo": "Información sobre vales", "phoneBookingInfo": "Información para reservar por teléfono"});
+  Object.assign(messages["zh-CN"], {"colonyRequest": "提交猫群绝育申请", "trappingRequest": "申请诱捕协助", "surgeryDatesRequest": "申请绝育日期", "localTnrHelp": "申请本地社区猫协助", "tnrAppointmentInquiry": "咨询社区猫绝育预约", "tnrAssistanceRequest": "申请社区猫协助", "trapLoanInfo": "查看诱捕笼借用方式", "voucherInfo": "查看补助券申请方式", "phoneBookingInfo": "查看电话预约方式"});
   const supported = language => Object.hasOwn(messages, language);
   const explicit = () => new URLSearchParams(location.search).get('lang');
   function withLanguage(href) {

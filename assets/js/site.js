@@ -194,15 +194,14 @@
     const status = item.status ? `<span class="status-pill ${item.status === 'paused' ? 'paused' : ''}">${esc(item.status === 'paused' ? t('paused') : item.status === 'limited' ? t('limited') : item.status === 'unconfirmed' ? t('availabilityUnconfirmed') : item.status)}</span>` : '';
     const cityTags = (item.cities || []).slice(0, 3).map(x => `<span>${esc(x)}</span>`).join('');
     const countyTags = (item.counties || []).map(x => `<span>${esc(x)} ${esc(t('county'))}</span>`).join('');
-    const availabilityUrl = availabilityLink(item.availability);
-    const bookUrl = availabilityUrl || item.bookingUrl || item.website || item.sourceUrl;
+    const bookUrl = item.bookingAction.url;
     const detailUrl = window.siteI18n?.withLanguage?.(item.permalink) || item.permalink;
     const isClinic = (item.services || []).includes('surgery');
     const directions = isClinic ? item.directions : null;
     const addressLine = directions?.url && directions.address
       ? `<a class="directions-link" href="${esc(directions.url)}" target="_blank" rel="noopener noreferrer">${esc(directions.address)} <span aria-hidden="true">↗</span><span class="sr-only"> (${esc(t('mapsDirections'))})</span></a>`
       : esc(item.location || [...(item.cities || []), ...(item.counties || []).map(x => x + ' County')].join(' · '));
-    const buttonText = ['paused', 'unconfirmed'].includes(item.status) ? t('checkStatus') : availabilityUrl ? t('checkAvailability') : isClinic ? t('bookingDetails') : t('requestHelp');
+    const buttonText = t(item.bookingAction.key);
     const crossArea = serviceAreas.get(item).crossArea;
     const coverageNote = crossArea === 'confirmed' ? t('crossAreaConfirmed') :
       crossArea === 'confirm' ? t('crossAreaCheck') : '';
