@@ -265,3 +265,59 @@ assert.match(fixedGuide, /lang=zh-CN&amp;q=%E8%B4%B9%E5%88%A9%E8%92%99&amp;servi
 assert.match(html, /href=["']?[^ >"']*\/zh-cn\/["']? lang=["']?zh-CN["']? hreflang=["']?zh-CN["']? data-fixed-language-link/);
 const chineseFinder = '/?lang=zh-CN&service=help#finder';
 assert.equal(openLanguageLink('en', 'es').i18n.withLanguage(chineseFinder), chineseFinder);
+
+// The same reviewed action descriptor drives the finder and static details.
+const actionData = JSON.parse(readFileSync(path.join(__dirname, '../data/booking-actions.json'), 'utf8'));
+const actionBySlug = Object.fromEntries(window.directoryResources.map(item => [item.permalink.split('/').filter(Boolean).at(-1), item]));
+for (const [slug, item] of Object.entries(actionBySlug)) {
+  const action = item.bookingAction;
+  const override = actionData.records[slug];
+  assert(action.url.startsWith('https://') || action.url.startsWith('http://'), slug);
+  if (override) {
+    assert.equal(item.bookingUrl, override.url, slug + ': review changed destination');
+    assert.equal(action.key, override.key, slug);
+    assert.equal(action.label, actionData.labels[override.key], slug);
+  }
+  if (['paused', 'unconfirmed'].includes(item.status)) assert.equal(action.key, 'checkStatus', slug);
+  if (item.availability?.url && !['paused','unconfirmed'].includes(item.status)) assert.equal(action.key,'checkAvailability',slug);
+  const detail = readFileSync(path.join(publicDir,'resources',slug,'index.html'),'utf8');
+  const mainAction = detail.match(/<a class=["']?primary-link["']? href=["']?([^"' >]+)["']?[^>]*><span data-i18n=["']?([^"' >]+)["']?>([^<]+)<\/span>/);
+  assert(mainAction, slug);
+  assert.equal(mainAction[1].replace(/&amp;/g,'&'), action.url, slug);
+  assert.equal(mainAction[2], action.key, slug);
+  assert.equal(mainAction[3], action.label, slug);
+  for (const lang of ['en', 'es', 'zh-CN']) {
+    const translation = openLanguageLink(lang, 'en').i18n.t(action.key);
+    assert.notEqual(translation, action.key, slug + ' ' + lang);
+    if (lang === 'en') assert.equal(translation,action.label,slug);
+  }
+}
+function checkAction(query, service, slug) {
+  check(query,[slug],[],{service});
+  const item=actionBySlug[slug];
+  const card=element('#resource-grid').innerHTML.split('<article').find(c=>c.includes(item.permalink));
+  assert(card.includes('href="'+item.bookingAction.url+'"'),slug);
+  assert(card.includes('>'+item.bookingAction.key+' <span>'),slug);
+}
+checkAction('米尔皮塔斯','clinic','hssv-tnr');
+checkAction('费利蒙','help','ohlone-tnr-help');
+checkAction('Fremont','help','ohlone-humane');
+checkAction('Pleasanton','clinic','valley-humane-tnr');
+checkAction('Oakland','help','full-circle-cats');
+checkAction('Livermore','clinic','east-bay-spca-tnr');
+checkAction('San Jose','help','dancing-cat-trap-loans');
+for (const q of ['Cupertino','Sunnyvale']) {
+  checkAction(q,'clinic','bay-area-cats-surgery');
+  checkAction(q,'help','bay-area-cats-tnr');
+}
+for (const q of ['San Jose','Milpitas']) {
+  checkAction(q,'clinic','bay-area-cats-surgery');
+  check(q,[],['bay-area-cats-tnr'],{service:'help'});
+}
+checkAction('95127','help','bay-area-cats-tnr');
+assert.equal(element('#results-note').textContent,'zipShowing');
+const bacDetail=readFileSync(path.join(publicDir,'resources','bay-area-cats-tnr','index.html'),'utf8');
+assert.match(bacDetail,/95127/);
+assert.match(bacDetail,/借笼、申请协助与绝育预约是不同的流程/);
+assert.match(bacDetail,/https:\/\/bayareacats\.org\/trapping/);
+console.log('Reviewed action labels, static detail parity, translations and scoped Bay Area Cats paths passed.');

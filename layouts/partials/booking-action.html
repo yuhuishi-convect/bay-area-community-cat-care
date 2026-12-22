@@ -1,0 +1,27 @@
+{{- /* A booking action describes the destination, independently of service eligibility. */ -}}
+{{- $data := index hugo.Data "booking-actions" -}}
+{{- $url := .Params.booking_url | default .Params.website | default .Params.source_url -}}
+{{- $key := "requestHelp" -}}
+{{- $label := "Request help" -}}
+{{- if in (.Params.services | default slice) "surgery" -}}
+  {{- $key = "bookingDetails" -}}
+  {{- $label = "Booking details" -}}
+{{- end -}}
+{{- with index $data.records .File.ContentBaseName -}}
+  {{- if and (eq .url $url) (index $data.labels .key) -}}
+    {{- $key = .key -}}
+    {{- $label = index $data.labels .key -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Params.availability -}}
+  {{- if and (reflect.IsMap .) (findRE "^https://" (.url | default "")) -}}
+    {{- $url = .url -}}
+    {{- $key = "checkAvailability" -}}
+    {{- $label = "Check availability" -}}
+  {{- end -}}
+{{- end -}}
+{{- if in (slice "paused" "unconfirmed") .Params.status -}}
+  {{- $key = "checkStatus" -}}
+  {{- $label = "Check status" -}}
+{{- end -}}
+{{- return (dict "url" $url "key" $key "label" $label) -}}

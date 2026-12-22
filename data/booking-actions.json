@@ -1,0 +1,51 @@
+{
+  "labels": {
+    "colonyRequest": "Submit colony TNR request",
+    "trappingRequest": "Request trapping help",
+    "surgeryDatesRequest": "Request surgery dates",
+    "localTnrHelp": "Request local TNR help",
+    "tnrAppointmentInquiry": "Ask about TNR appointments",
+    "tnrAssistanceRequest": "Request TNR assistance",
+    "trapLoanInfo": "Trap loan instructions",
+    "voucherInfo": "Voucher instructions",
+    "phoneBookingInfo": "Phone booking instructions"
+  },
+  "records": {
+    "hssv-tnr": {
+      "key": "colonyRequest",
+      "url": "https://survey.alchemer.com/s3/8323655/Targeted-TNR-Request-Form"
+    },
+    "ohlone-tnr-help": {
+      "key": "trappingRequest",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd-E3SCqrw65moF-RFSXZfG2ED7AjIYWrQdBD5pXRqsJyc0cQ/viewform"
+    },
+    "bay-area-cats-surgery": {
+      "key": "surgeryDatesRequest",
+      "url": "https://bayareacats.org/tnr"
+    },
+    "bay-area-cats-tnr": {
+      "key": "localTnrHelp",
+      "url": "https://bayareacats.org/help"
+    },
+    "valley-humane-tnr": {
+      "key": "tnrAppointmentInquiry",
+      "url": "https://valleyhumane.org/contact-us/"
+    },
+    "full-circle-cats": {
+      "key": "tnrAssistanceRequest",
+      "url": "https://www.fullcirclecats.org/help"
+    },
+    "dancing-cat-trap-loans": {
+      "key": "trapLoanInfo",
+      "url": "https://www.thedancingcat.org/communitycats"
+    },
+    "ohlone-humane": {
+      "key": "voucherInfo",
+      "url": "https://ohlonehumanesociety.org/spay-neuter-assistance/"
+    },
+    "east-bay-spca-tnr": {
+      "key": "phoneBookingInfo",
+      "url": "https://eastbayspca.org/vet-clinic/feral-community-cat-program"
+    }
+  }
+}
