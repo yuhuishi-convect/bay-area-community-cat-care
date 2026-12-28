@@ -10,6 +10,7 @@
       <p data-i18n="countyIndexIntro">Start with the county where the cats live. Check each listing’s eligibility; a provider’s location does not mean it serves every nearby city.</p>
       {{ $resources := where .Site.RegularPages "Section" "resources" }}
       {{ $counties := slice }}{{ range $resources }}{{ range .Params.counties }}{{ $counties = $counties | append . }}{{ end }}{{ end }}
+      {{ partial "city-guide-links.html" . }}
       <nav class="county-jumps" aria-label="Counties">{{ range sort (uniq $counties) }}<a href="#{{ . | urlize }}">{{ . }}</a>{{ end }}</nav>
       {{ range sort (uniq $counties) }}
       {{ $county := . }}

@@ -10,6 +10,7 @@
       <h1>{{ .Title }}</h1>
       <p class="learn-lead">TNR 指诱捕、绝育与放归。先按猫所在的城市找资源，再确认机构的服务范围、费用和预约方式。</p>
       <p><a class="primary-link" href="{{ "" | relURL }}?lang=zh-CN#finder">按城市查找资源 →</a> · <a href="{{ "resources/" | relURL }}?lang=zh-CN">按县浏览目录</a></p>
+      {{ partial "city-guide-links.html" . }}
       <section class="learn-plan">
         <h2>从哪里开始？</h2>
         <ol class="plan-list">

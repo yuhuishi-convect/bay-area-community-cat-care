@@ -321,3 +321,38 @@ assert.match(bacDetail,/95127/);
 assert.match(bacDetail,/借笼、申请协助与绝育预约是不同的流程/);
 assert.match(bacDetail,/https:\/\/bayareacats\.org\/trapping/);
 console.log('Reviewed action labels, static detail parity, translations and scoped Bay Area Cats paths passed.');
+
+// City landing pages should work with JavaScript disabled, remain discoverable,
+// and hand off to the same exact-city finder. Do not make filter URLs indexable.
+const sitemap = readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
+const guideSlugs = ['berkeley', 'berkeley-zh'];
+for (const slug of guideSlugs) {
+  const guide = readFileSync(path.join(publicDir, 'cities', slug, 'index.html'), 'utf8');
+  const lang = slug.endsWith('-zh') ? 'zh-CN' : 'en';
+  assert.match(guide, new RegExp('<html lang=["\']?' + lang));
+  assert.match(guide, /<title>[^<]*Berkeley[^<]*<\/title>/);
+  assert.doesNotMatch(guide, /<script\b/);
+  assert.match(guide, /rel=["']?canonical["']? href=["']?https:\/\/[^\s"'>]+\/cities\/berkeley(?:-zh)?\//);
+  for (const alternate of guideSlugs) assert.match(guide, new RegExp('rel=["\']?alternate["\']? hreflang=["\']?' + (alternate.endsWith('-zh') ? 'zh-CN' : 'en') + '["\']? href=["\']?https://[^\\s"\'>]+/cities/' + alternate + '/'));
+  assert.match(guide, /[?]lang=(?:en|zh-CN)&amp;q=Berkeley#finder/);
+  for (const program of ['animal-fix-clinic','sf-spca','feral-cat-foundation']) assert.match(guide, new RegExp('/resources/' + program + '/\\?lang=' + lang));
+  assert.match(guide, /sms:415-554-3084/);
+  assert.doesNotMatch(guide, /\/resources\/east-bay-spca-tnr\//);
+  assert.match(sitemap, new RegExp('<loc>https://[^<]+/cities/' + slug + '/</loc>'));
+  for (const file of ['index.html','resources/index.html','zh-cn/index.html']) assert.match(readFileSync(path.join(publicDir, file), 'utf8'), new RegExp('/cities/' + slug + '/'));
+}
+check('Berkeley', ['animal-fix-clinic','sf-spca','feral-cat-foundation'], ['east-bay-spca-tnr']);
+console.log('Crawlable Berkeley guides, language alternates, internal links, mobile-finder query and coverage passed.');
+
+// Each provider page has a descriptive search snippet; avoid a sitewide fallback.
+const snippets = new Set();
+for (const resource of window.directoryResources) {
+  const slug = resource.permalink.split('/').filter(Boolean).at(-1);
+  const detail = readFileSync(path.join(publicDir, 'resources', slug, 'index.html'), 'utf8');
+  const description = detail.match(/<meta name=["']?description["']? content="([^"]+)"/)?.[1];
+  assert(description, slug + ': missing page description');
+  assert(!snippets.has(description), slug + ': duplicate description');
+  snippets.add(description);
+}
+assert.match(html, /<title>Bay Area TNR Resources \| Feral &(?:amp;)? Community Cat Spay\/Neuter<\/title>/);
+console.log('Unique provider search descriptions and homepage title passed.');

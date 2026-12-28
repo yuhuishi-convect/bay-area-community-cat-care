@@ -125,3 +125,10 @@ Added source-backed Google Maps directions for fixed clinic or surgery drop-off 
 ### December 15, 2026 — HSSV targeted colony requests
 
 - [HSSV’s program page](https://www.hssv.org/services/community-cat-spay-neuter-program/) and [linked request form](https://survey.alchemer.com/s3/8323655/Targeted-TNR-Request-Form) confirm managed colonies (3+ cats with a known feeder) in Milpitas and Alviso only. The form says staff follow up within a week; it is not a scheduler. No public fee or surgery check-in location was confirmed. This supersedes the Dec 1 pause; the separate Sunnyvale county clinic is unchanged.
+
+### Berkeley city guide (2026-12-27 Pacific)
+
+- [Berkeley Animal Shelter](https://berkeleyca.gov/community-recreation/animal-care-services/animal-shelter): shelter-service cities Berkeley, Albany, Piedmont, Emeryville; published vouchers specify Berkeley residents' pets, not community-cat eligibility; phone 510-981-6600.
+- [Animal Fix TNR package](https://animalfixclinic.org/tnr-package) and [financial assistance](https://animalfixclinic.org/rates/): $55 community-cat package, appointment required before trap borrowing, asks Berkeley/Albany/Piedmont/Emeryville residents to contact for assistance; confirm holiday hours and availability separately.
+- [SF SPCA community cats](https://www.sfspca.org/about/impact-results/community-cats/): out-of-city option by text appointment; SF cats prioritized. [Feral Cat Foundation](https://www.feralcatfoundation.org/) volunteer group and [Joybound referral](https://joybound.org/services/get-help/community-cats/), not a clinic.
+- [East Bay SPCA](https://eastbayspca.org/vet-clinic/feral-community-cat-program): San Leandro and Livermore partnerships, not Berkeley despite Oakland surgery center. [EBRPD regional parks guidance](https://www.ebparks.org/natural-resources/biodiversity/cats-in-regional-parks): contact local services for park cats.
