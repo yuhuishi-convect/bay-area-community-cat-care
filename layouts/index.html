@@ -56,6 +56,7 @@
         <noscript><p>Choose your county in the <a href="{{ "resources/" | relURL }}">complete resource directory</a>. The interactive filters require JavaScript.</p></noscript>
         <div class="empty-state" id="empty-state" hidden><span class="empty-icon">⌕</span><h3 data-i18n="noMatches">No exact matches yet</h3><p data-i18n="noMatchesHint">Try a nearby county or broaden your search to all resources.</p><button class="text-button" id="clear-search"><span data-i18n="showAll">Show all Bay Area programs</span> →</button></div>
         <p class="browse-index"><a href="{{ "resources/" | relURL }}"><span data-i18n="browseCounty">Browse every resource by county</span> ↗</a></p>
+        {{ partial "city-guide-links.html" . }}
         <p class="directory-footnote" data-i18n="directoryFootnote">Program details and appointment availability change. Confirm requirements and total fees with the provider before trapping or traveling.</p>
         <p class="language-note" data-i18n="providerLanguageNote">Directory navigation is translated; provider names, prices, eligibility, and booking details are preserved from source pages and may be in English. Confirm directly with each provider.</p>
       </section>

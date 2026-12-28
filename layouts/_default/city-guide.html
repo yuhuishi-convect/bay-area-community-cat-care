@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ .Params.fixed_language }}">
+  {{ partial "head.html" . }}
+  {{ $zh := eq .Params.fixed_language "zh-CN" }}
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ "" | relURL }}?lang={{ .Params.fixed_language }}">{{ partial "brand.html" . }}</a>
+      <div class="topbar-tools">{{ with .Site.GetPage .Params.alternate }}<a class="nav-link guide-language-link" href="{{ .RelPermalink }}" lang="{{ .Params.fixed_language }}" hreflang="{{ .Params.fixed_language }}">{{ if $zh }}English{{ else }}简体中文{{ end }}</a>{{ end }}</div>
+    </header>
+    <main class="detail-page learn-page city-guide">
+      <p class="eyebrow muted">{{ .Params.city }} · {{ .Params.county }} County · California</p>
+      <h1>{{ .Title }}</h1>
+      <p class="learn-lead">{{ .Params.intro }}</p>
+      <p><a class="primary-link" href="{{ "" | relURL }}?lang={{ .Params.fixed_language }}&amp;q={{ .Params.city | urlquery }}#finder">{{ if $zh }}查找所有相关资源{{ else }}Find all matching resources{{ end }} →</a></p>
+      <section class="learn-plan">
+        <h2>{{ if $zh }}绝育手术与协助选项{{ else }}Community-cat surgery and assistance options{{ end }}</h2>
+        <ol class="plan-list">
+          {{ range .Params.providers }}
+            {{ $provider := $.Site.GetPage (printf "/resources/%s" .slug) }}
+            {{ if not $provider }}{{ errorf "Missing city-guide provider %s" .slug }}{{ end }}
+            <li>
+              <h3><a href="{{ $provider.RelPermalink }}?lang={{ $.Params.fixed_language }}">{{ $provider.Title }}</a></h3>
+              {{ if .cost }}<p><strong>{{ if $zh }}公布费用：{{ else }}Published cost: {{ end }}{{ $provider.Params.cost }}</strong></p>{{ end }}
+              {{ $text := eq .contact "text" }}{{ with $provider.Params.phone }}<p>{{ if $text }}{{ if $zh }}短信：{{ else }}Text: {{ end }}<a href="sms:{{ . }}">{{ . }}</a>{{ else }}{{ if $zh }}电话：{{ else }}Phone: {{ end }}<a href="tel:{{ . }}">{{ . }}</a>{{ end }}</p>{{ end }}
+              <p>{{ .summary }}</p>
+              <p><a href="{{ $provider.RelPermalink }}?lang={{ $.Params.fixed_language }}">{{ if $zh }}查看资格、地址与预约说明{{ else }}Eligibility, location and appointment instructions{{ end }} →</a> · <a href="{{ $provider.Params.source_url }}">{{ if $zh }}官方来源{{ else }}Official source{{ end }}</a></p>
+            </li>
+          {{ end }}
+        </ol>
+      </section>
+      <section class="learn-faq">{{ .Content }}</section>
+      <p class="detail-note">{{ if $zh }}本地指南核查日期：{{ else }}Local guide reviewed: {{ end }}{{ .Params.checked }}. {{ if $zh }}费用、资格、营业时间和名额可能变化。机构说明可能仅有英文。{{ else }}Fees, eligibility, hours and appointment availability can change.{{ end }}</p>
+    </main>
+  </body>
+</html>

@@ -3,11 +3,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="Rw8MdpCSwDrIYgTqrXf65w5ax4lWW5f3Jsqbrf5G21Q" />
   <meta name="google-site-verification" content="II0okX_tQmVJQdnYkCw11kBTml1fx1j6CZLI8oAXvUY" />
-  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+  {{ $description := .Description | default .Site.Params.description }}
+  {{ if and (not .Description) .IsPage (eq .Section "resources") }}
+    {{ $description = printf "%s · %s · %s. %s" .Title .Params.location .Params.cost .Params.eligibility }}
+  {{ else if and .IsSection (eq .Section "resources") }}
+    {{ $description = "Browse community-cat trap-neuter-return clinics, trapping help, trap loans and spay/neuter vouchers by Bay Area county. Check each provider’s city eligibility and booking requirements." }}
+  {{ end }}
+  <meta name="description" content="{{ $description }}">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
-  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+  <title>{{ if .IsHome }}Bay Area TNR Resources | Feral &amp; Community Cat Spay/Neuter{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ if .Params.city_guide }}
+    <link rel="alternate" hreflang="{{ .Params.fixed_language }}" href="{{ .Permalink }}">
+    {{ with .Site.GetPage .Params.alternate }}<link rel="alternate" hreflang="{{ .Params.fixed_language }}" href="{{ .Permalink }}">{{ end }}
+  {{ end }}
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{ $detailCss := resources.Get "css/details.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $detailCss.RelPermalink }}">
   {{ $cardCss := resources.Get "css/cards.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $cardCss.RelPermalink }}">

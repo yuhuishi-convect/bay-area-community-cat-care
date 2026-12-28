@@ -1,0 +1,5 @@
+{{ $guides := where .Site.RegularPages "Params.city_guide" true }}
+{{ with .Params.county }}{{ $guides = where $guides "Params.county" . }}{{ end }}
+{{ with $guides }}
+  <p class="browse-index">{{ range $i, $guide := .ByTitle }}{{ if $i }} · {{ end }}<a href="{{ .RelPermalink }}" lang="{{ .Params.fixed_language }}" hreflang="{{ .Params.fixed_language }}" data-fixed-language-link>{{ .Params.nav_label }}</a>{{ end }}</p>
+{{ end }}
