@@ -4,6 +4,7 @@ title = "Bay Area TNR Resource"
 enableRobotsTXT = true
 
 [params]
+  seo_base_url = "https://tnr.yuhui.sh/"
   description = "Learn trap-neuter-return, find local TNR volunteers and assistance, and book community-cat spay/neuter surgery by Bay Area location."
   region = "San Francisco Bay Area"
   last_resource_research = "October 11, 2026"

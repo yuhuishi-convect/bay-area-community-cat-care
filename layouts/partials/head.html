@@ -13,10 +13,10 @@
   <meta name="theme-color" content="#f8f6ef">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <title>{{ if .IsHome }}Bay Area TNR Resources | Feral &amp; Community Cat Spay/Neuter{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="canonical" href="{{ partial "canonical-url.html" . }}">
   {{ if .Params.city_guide }}
-    <link rel="alternate" hreflang="{{ .Params.fixed_language }}" href="{{ .Permalink }}">
-    {{ with .Site.GetPage .Params.alternate }}<link rel="alternate" hreflang="{{ .Params.fixed_language }}" href="{{ .Permalink }}">{{ end }}
+    <link rel="alternate" hreflang="{{ .Params.fixed_language }}" href="{{ partial "canonical-url.html" . }}">
+    {{ with .Site.GetPage .Params.alternate }}<link rel="alternate" hreflang="{{ .Params.fixed_language }}" href="{{ partial "canonical-url.html" . }}">{{ end }}
   {{ end }}
   {{ $css := resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{ $detailCss := resources.Get "css/details.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $detailCss.RelPermalink }}">

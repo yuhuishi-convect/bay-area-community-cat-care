@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: {{ .Site.Params.seo_base_url }}sitemap.xml

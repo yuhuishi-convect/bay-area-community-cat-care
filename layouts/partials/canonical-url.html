@@ -1,0 +1,7 @@
+{{- /* Map the deployment permalink to the matching production page, preserving its route. */ -}}
+{{- $base := printf "%s/" (strings.TrimSuffix "/" .Site.BaseURL) -}}
+{{- $seoBase := printf "%s/" (strings.TrimSuffix "/" .Site.Params.seo_base_url) -}}
+{{- if not (strings.HasPrefix .Permalink $base) -}}
+  {{- errorf "Page permalink %q is outside deployment base %q" .Permalink $base -}}
+{{- end -}}
+{{- printf "%s%s" $seoBase (strings.TrimPrefix $base .Permalink) -}}

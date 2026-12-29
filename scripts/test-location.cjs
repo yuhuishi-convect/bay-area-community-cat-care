@@ -356,3 +356,31 @@ for (const resource of window.directoryResources) {
 }
 assert.match(html, /<title>Bay Area TNR Resources \| Feral &(?:amp;)? Community Cat Spay\/Neuter<\/title>/);
 console.log('Unique provider search descriptions and homepage title passed.');
+
+// SEO URLs must point to the public domain even when generated using the
+// GitHub Pages base URL. Each language canonicalizes to its own page.
+const seoOrigin = 'https://tnr.yuhui.sh/';
+const readCanonical = page => [...page.matchAll(/<link rel=["']?canonical["']? href=["']?([^\s"'>]+)["']?\s*\/?\s*>/g)].map(m => m[1]);
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Duplicate sitemap entries');
+const pagePaths = require('node:fs').readdirSync(publicDir, { recursive: true })
+  .filter(file => path.basename(file) === 'index.html')
+  .map(file => path.dirname(file) === '.' ? '' : path.dirname(file).split(path.sep).join('/') + '/');
+assert.deepEqual(new Set(sitemapUrls), new Set(pagePaths.map(route => seoOrigin + route)));
+for (const route of pagePaths) {
+  const page = readFileSync(path.join(publicDir, route, 'index.html'), 'utf8');
+  assert.deepEqual(readCanonical(page), [seoOrigin + route], route + ': exact canonical');
+}
+for (const slug of guideSlugs) {
+  const guide = readFileSync(path.join(publicDir, 'cities', slug, 'index.html'), 'utf8');
+  const alternates = [...guide.matchAll(/<link rel=["']?alternate["']? hreflang=["']?([^\s"'>]+)["']? href=["']?([^\s"'>]+)["']?/g)]
+    .map(m => [m[1], m[2]]);
+  assert.deepEqual(new Map(alternates), new Map([
+    ['en', seoOrigin + 'cities/berkeley/'], ['zh-CN', seoOrigin + 'cities/berkeley-zh/']
+  ]));
+  assert.equal(alternates.length, 2);
+}
+const robots = readFileSync(path.join(publicDir, 'robots.txt'), 'utf8');
+assert.match(robots, /^Sitemap: https:\/\/tnr\.yuhui\.sh\/sitemap\.xml$/m);
+assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
+console.log('Exact public canonical URLs, reciprocal hreflang, sitemap and crawlability passed for all pages.');
