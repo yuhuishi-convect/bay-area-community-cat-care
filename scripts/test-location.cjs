@@ -175,7 +175,7 @@ for (const now of [releaseTime, releaseTime + 1]) {
   search('Antioch', {service: 'clinic'});
   const html = element('#resource-grid').innerHTML;
   assert.doesNotMatch(html, /class="booking-release"/);
-  assert.match(html, /https:\/\/animalfixclinic.org\/clinic-info[^>]*>checkAvailability/);
+  assert.match(html, /https:\/\/clinichq\.com\/online\/1cb2a455-e7d7-42c8-960e-26c381f628e2[^>]*>checkAvailability/);
 }
 testTime = releaseTime - 1;
 for (const bad of [{...notice, release_at: 'not-a-date'}, {...notice, appointment_month: '2027-13'}, null]) {
@@ -184,6 +184,19 @@ for (const bad of [{...notice, release_at: 'not-a-date'}, {...notice, appointmen
   assert.doesNotMatch(element('#resource-grid').innerHTML, /class="booking-release"/);
 }
 animalFix.availability = notice;
+const solano = window.directoryResources.find(item => item.permalink.endsWith('/solano-county-tnr/'));
+assert.equal(solano.status, 'unconfirmed');
+const solanoRelease = Date.parse(solano.availability.release_at);
+assert(Number.isFinite(solanoRelease));
+for (const now of [solanoRelease - 1, solanoRelease, solanoRelease + 1]) {
+  testTime = now;
+  search('Fairfield', {service: 'clinic'});
+  const card = element('#resource-grid').innerHTML.split('<article').find(c => c.includes(solano.permalink));
+  assert.match(card, /availabilityUnconfirmed/);
+  assert.match(card, /checkStatus/);
+  assert.equal(card.includes('class="booking-release"'), now < solanoRelease);
+}
+testTime = releaseTime - 1;
 
 const languageRef = html.match(/<script\s+src=["']?([^"'\s>]*\/js\/i18n\.[^"'\s>]+)["']?/)[1];
 const languageScript = readFileSync(path.join(publicDir, 'js', path.basename(languageRef)), 'utf8');
@@ -253,6 +266,12 @@ assert.doesNotMatch(element('#resource-grid').innerHTML, /destination=12425/);
 const routeFor = slug => window.directoryResources.find(item => item.permalink.endsWith('/' + slug + '/')).directions.url;
 for (const slug of ['mini-cat-town-shuttle', 'bay-area-cats-surgery', 'solano-feral-cat-group', 'ohlone-humane', 'full-circle-cats', 'hssv-tnr']) assert.equal(routeFor(slug), undefined, slug);
 assert.match(routeFor('peninsula-humane-society'), /destination=12\+Airport/);
+assert.match(routeFor('east-bay-spca-tnr'), /destination=410\+Hegenberger/);
+for (const city of ['San Leandro', 'Livermore']) {
+  check(city, ['east-bay-spca-tnr'], [], {service: 'clinic'});
+  assert.match(element('#resource-grid').innerHTML, /410 Hegenberger Road, Oakland, CA 94621/);
+}
+check('Oakland', [], ['east-bay-spca-tnr'], {service: 'clinic'});
 
 console.log('Finder tests passed for 101 municipalities, 9 counties, and eligibility edge cases.');
 
