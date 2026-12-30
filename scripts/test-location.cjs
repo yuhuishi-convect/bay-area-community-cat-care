@@ -318,6 +318,22 @@ function checkAction(query, service, slug) {
   assert(card.includes('href="'+item.bookingAction.url+'"'),slug);
   assert(card.includes('>'+item.bookingAction.key+' <span>'),slug);
 }
+// Issue #24: both county-funded voucher paths must use the relocated official page.
+const sanMateoVoucherUrl = 'https://smchealth.org/division/divisions/public-health-policy-and-planning/programs-and-services/animal-control-and-licensing/spay-and-neuter-voucher-program/';
+for (const slug of ['nine-lives-voucher', 'san-mateo-vouchers']) {
+  const item = actionBySlug[slug];
+  assert.equal(item.bookingUrl, sanMateoVoucherUrl);
+  assert.equal(item.bookingAction.key, 'voucherInfo');
+  assert.equal(item.bookingAction.url, sanMateoVoucherUrl);
+  assert.match(item.booking, /650\) 573-3940/);
+  const detail = readFileSync(path.join(publicDir,'resources',slug,'index.html'),'utf8');
+  assert(detail.includes(sanMateoVoucherUrl), slug);
+  assert(detail.includes('650-573-3940'), slug);
+  assert.doesNotMatch(detail, /smchealth\.org\/spayneuter-voucher-program/);
+  for (const q of ['Redwood City', 'San Mateo County']) checkAction(q, 'help', slug);
+  check('Cupertino', [], [slug], {service: 'help'});
+}
+assert.doesNotMatch(html, /smchealth\.org\/spayneuter-voucher-program/);
 checkAction('米尔皮塔斯','clinic','hssv-tnr');
 checkAction('费利蒙','help','ohlone-tnr-help');
 checkAction('Fremont','help','ohlone-humane');

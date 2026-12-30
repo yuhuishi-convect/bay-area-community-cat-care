@@ -46,6 +46,14 @@
     "east-bay-spca-tnr": {
       "key": "phoneBookingInfo",
       "url": "https://eastbayspca.org/vet-clinic/feral-community-cat-program"
+    },
+    "nine-lives-voucher": {
+      "key": "voucherInfo",
+      "url": "https://smchealth.org/division/divisions/public-health-policy-and-planning/programs-and-services/animal-control-and-licensing/spay-and-neuter-voucher-program/"
+    },
+    "san-mateo-vouchers": {
+      "key": "voucherInfo",
+      "url": "https://smchealth.org/division/divisions/public-health-policy-and-planning/programs-and-services/animal-control-and-licensing/spay-and-neuter-voucher-program/"
     }
   }
 }
