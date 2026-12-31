@@ -221,8 +221,9 @@ footer { background: #edf0e4; border-color: #d3ddc9; min-height: 95px; }
   .section-heading { flex-wrap: wrap; }
 }
 
-/* Each card shares ten content rows with its neighbors, even when text wraps
-   or booking details expand. Single-column cards keep their natural height. */
+/* Shared rows have explicit slots, including the optional coverage and booking
+   notices. Missing/expired notices must not shift later fields. Single-column
+   cards keep their natural height. */
 .resource-card:hover { transform: none; }
 .resource-card .card-actions {
   display: grid;
@@ -237,17 +238,29 @@ footer { background: #edf0e4; border-color: #d3ddc9; min-height: 95px; }
     .resource-card {
       display: grid;
       grid-template-rows: subgrid;
-      grid-row: span 10;
+      grid-row: span 12;
       row-gap: 0;
       align-items: start;
       margin-bottom: 20px;
     }
     .resource-card > * { min-width: 0; }
+    .resource-card > .card-top { grid-row: 1; }
+    .resource-card > h3 { grid-row: 2; }
+    .resource-card > .card-location { grid-row: 3; }
+    .resource-card > .card-cost { grid-row: 4; }
+    .resource-card > .card-detail { grid-row: 5; }
+    .resource-card > .coverage-note { grid-row: 6; }
+    .resource-card > .booking-release { grid-row: 7; }
+    .resource-card > .service-tags { grid-row: 8; }
+    .resource-card > .card-more { grid-row: 9; }
+    .resource-card > .card-tags { grid-row: 10; }
+    .resource-card > .card-actions { grid-row: 11; }
+    .resource-card > .verified { grid-row: 12; }
     .resource-card .card-cost {
       align-self: stretch;
       justify-content: flex-start;
     }
-    .resource-card .card-actions { align-self: stretch; }
+    .resource-card .card-actions { align-self: stretch; margin-top: 0; }
   }
 }
 

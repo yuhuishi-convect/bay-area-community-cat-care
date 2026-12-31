@@ -2,6 +2,10 @@
   "scripts": {
     "dev": "hugo server",
     "build": "hugo",
-    "test:location": "node scripts/test-location.cjs"
+    "test:location": "node scripts/test-location.cjs",
+    "test:layout": "node scripts/test-layout.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }

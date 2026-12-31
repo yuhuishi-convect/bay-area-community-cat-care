@@ -20,7 +20,7 @@ The search also accepts five-digit ZIP codes. Its bundled `data/zip-counties.jso
 
 ## Local preview
 
-Install Hugo, then run `hugo server`. Production output is generated with `hugo` into `public/`. Run `npm run test:location` after a build to check the finder’s geographic rules.
+Install Hugo, then run `hugo server`. Production output is generated with `hugo` into `public/`. Run `npm run test:location` after a build to check the finder’s geographic rules. For responsive card-layout regressions, run `npm ci`, `npx playwright-core install chromium`, then `npm run test:layout` (Node.js 20+). The browser test covers English, Spanish, and Simplified Chinese, desktop/tablet/mobile widths, optional booking notices, expanded details, and filtered results. Pass a build directory after `--` if not using `public/`; set `TEST_BASE_URL` to match a non-production build.
 
 ## GitHub Pages
 
